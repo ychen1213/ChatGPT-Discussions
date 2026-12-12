@@ -1,0 +1,114 @@
+{
+  "encoding": "UTF-8",
+  "discussion": "discussion_完整对话.md",
+  "discussion_sha256": "a653faca0fd7a16f9bc7cfc01391d531944406448defc7fe55a26cc34de1733d",
+  "message_counts": {
+    "user": 3,
+    "assistant_final_answer": 2,
+    "assistant_commentary": 5
+  },
+  "messages": [
+    {
+      "sequence": 1,
+      "role": "user",
+      "phase": null,
+      "start_byte": 603,
+      "end_byte_exclusive": 822,
+      "sha256": "f2df0a6afc5a54da2f4c65f9018c40a8ec4cf194a004c9b5129b9fe2a45598f5"
+    },
+    {
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "start_byte": 881,
+      "end_byte_exclusive": 1060,
+      "sha256": "a12e4221b177d33fe215a1c1ffa11dadbcc63a27e80a9204c50b821a6a8a6dbf"
+    },
+    {
+      "sequence": 3,
+      "role": "assistant",
+      "phase": "commentary",
+      "start_byte": 1119,
+      "end_byte_exclusive": 1374,
+      "sha256": "39bb3bc95bd77ba8646a5c4d2b0332c858f543636781d94db0ed373e6b12b0bf"
+    },
+    {
+      "sequence": 4,
+      "role": "assistant",
+      "phase": "commentary",
+      "start_byte": 1433,
+      "end_byte_exclusive": 1650,
+      "sha256": "64897779ef22dccaf5863592e45a4d5e7e8a6c07601585ee254d11af51eca7cf"
+    },
+    {
+      "sequence": 5,
+      "role": "assistant",
+      "phase": "final_answer",
+      "start_byte": 1697,
+      "end_byte_exclusive": 10791,
+      "sha256": "3b17a348f9ce4a6672248a02d962999ae893b779d7198584b902276f2be27d03"
+    },
+    {
+      "sequence": 6,
+      "role": "user",
+      "phase": null,
+      "start_byte": 10838,
+      "end_byte_exclusive": 10950,
+      "sha256": "c4e700ee72170f9f063e7b90046900a2e2723ad251edc660a8a4337f128ac855"
+    },
+    {
+      "sequence": 7,
+      "role": "assistant",
+      "phase": "commentary",
+      "start_byte": 11009,
+      "end_byte_exclusive": 11190,
+      "sha256": "1b25f7d95b0c47ae665ca4e44c72340371e9999ceed2cc53a6f2538f4be9ee1d"
+    },
+    {
+      "sequence": 8,
+      "role": "assistant",
+      "phase": "commentary",
+      "start_byte": 11249,
+      "end_byte_exclusive": 11480,
+      "sha256": "5ab5b364a9bb33e8522d6f9de06db698795d5b21c3f8c14a8c65593379f00d80"
+    },
+    {
+      "sequence": 9,
+      "role": "assistant",
+      "phase": "final_answer",
+      "start_byte": 11527,
+      "end_byte_exclusive": 18655,
+      "sha256": "478e3b62d64a95b041cc23bae5de2ff93279db97947bf5a9604f385ac5cbc2d3"
+    },
+    {
+      "sequence": 10,
+      "role": "user",
+      "phase": null,
+      "start_byte": 18702,
+      "end_byte_exclusive": 18729,
+      "sha256": "6c6796d7a46f5c51e7840b4349da48364d67318c74edef6ee9294ba4427eef9a"
+    }
+  ],
+  "figure_counts": {
+    "inline": 1,
+    "linked": 1
+  },
+  "figures": [
+    {
+      "archive": "figures/silicon-trench-profile.png",
+      "caption": "第一轮硅槽截面示意，情况 A",
+      "sequence": 5,
+      "inline": true,
+      "sha256": "3637f46393071179817f13ee1a9fbc9ec698ca7bd0e411364454922f660727e2",
+      "bytes": 88627
+    },
+    {
+      "archive": "figures/silicon-trench-profile.html",
+      "caption": "第一轮硅槽截面示意，可离线切换三个底角深度",
+      "sequence": 5,
+      "inline": false,
+      "sha256": "8c38543af6bf767d29f83ba45a78f6a8f5d36790d5819943d65ef79cfcb1c41d",
+      "bytes": 98619
+    }
+  ]
+}
