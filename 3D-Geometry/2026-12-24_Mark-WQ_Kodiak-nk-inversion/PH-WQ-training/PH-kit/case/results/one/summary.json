@@ -1,0 +1,37 @@
+{
+  "block": "SYN",
+  "mode": "one",
+  "held_mark": "D",
+  "selected_by_training_only": "H284_K1170_D10112",
+  "second": "H284_K1170_D10224",
+  "complete_triplets": 70,
+  "dropped_triplets": 2,
+  "rejected_readings": 8,
+  "subsets": {
+    "cal_held": {
+      "n": 212,
+      "log_RMS": 0.0665735379376952,
+      "median_abs_pct": 6.121677963169664,
+      "max_abs_pct": 11.29979296960073
+    },
+    "cal": {
+      "n": 424,
+      "log_RMS": 0.07109321629822168,
+      "median_abs_pct": 6.109681491810736,
+      "max_abs_pct": 14.79872801626112
+    },
+    "test_held": {
+      "n": 68,
+      "log_RMS": 0.06775789226808583,
+      "median_abs_pct": 6.58835879028824,
+      "max_abs_pct": 10.473481321730272
+    },
+    "test": {
+      "n": 136,
+      "log_RMS": 0.07086442328688222,
+      "median_abs_pct": 6.561691978692635,
+      "max_abs_pct": 13.741561520789292
+    }
+  },
+  "note": "Exploratory scores. A small difference in rank is not evidence of unique optical constants."
+}

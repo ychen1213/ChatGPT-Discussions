@@ -1,0 +1,7 @@
+﻿lot,wafer,pair,reason,mark,wl,repeat
+A,W1,E07,floor,P,532,1
+A,W1,E07,floor,P,532,2
+A,W1,E07,floor,P,532,3
+B,W2,E04,failed,D,635,2
+C,W1,E06,saturated,S,850,1
+A,W1,E07,incomplete_12,,,

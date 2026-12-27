@@ -1,0 +1,7 @@
+# Preserve the original bytes of the offline package and its checksum list.
+** -text
+*.zip binary
+*.docx binary
+*.pdf binary
+*.png binary
+*.npz binary
