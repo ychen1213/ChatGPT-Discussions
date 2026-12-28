@@ -1,0 +1,3 @@
+1 12 6.6 obstrain
+10 12 17.3 noisehold
+12 12 17.9 noisehold
