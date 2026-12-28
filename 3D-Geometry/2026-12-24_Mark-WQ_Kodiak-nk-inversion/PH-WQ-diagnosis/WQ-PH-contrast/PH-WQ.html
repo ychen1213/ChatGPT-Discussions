@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>PH 四通道 WQ 对照计算</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f6;color:#173247;margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1090px;margin:auto;padding:28px 20px 48px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:.015em}h2{font-size:19px;margin-bottom:5px}h3{font-size:15px;margin:14px 0 5px}section{background:white;border:1px solid #d8e2e6;border-radius:14px;margin:15px 0;padding:21px}small,.sub,footer{font-size:13px;color:#4d6474}p+p{margin-top:7px}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}button,select,input,textarea{font:inherit;font-variant-numeric:tabular-nums;border:1px solid #bdcdd3;border-radius:6px;background:white;color:inherit}button,select{padding:6px 10px;cursor:pointer}button[aria-pressed=true],.action{color:white;background:#125e68;border-color:#125e68}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #008989;outline-offset:1px}button:hover{box-shadow:0 1px 5px #1a364326}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;margin:7px 0}td,th{border-bottom:1px solid #e2e9ed;vertical-align:middle;padding:7px 9px;white-space:nowrap}th{font-weight:600;background:#eff5f6;color:#315263}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tbody tr:last-child td{border-bottom:0}.scroll{overflow-x:auto}tr.start td{border-top:2px solid #d1dfe5}.grid td{padding:4px 6px}.grid td:nth-child(2){color:#536878;text-align:left}.grid th:nth-child(2){text-align:left}.grid input{width:100%;min-width:81px;max-width:165px;text-align:right;padding:5px 8px}.grid input:invalid{border-color:#af4c28}.grid tr.measure input{background:#f2faf7}.note{border-left:3px solid #168276;padding:10px 13px;background:#eef8f6;font-size:14px;margin:12px 0}.warn{background:#fff6e7;border-color:#b8742e}.bad{color:#93320f}.tag{color:#04625e;font-size:12px;letter-spacing:.08em;font-weight:bold}details{margin-top:10px}summary{cursor:pointer;color:#125e68;font-weight:600}textarea{width:100%;resize:vertical;display:block;min-height:100px;margin:9px 0;padding:10px;font:13px/1.75 Consolas,monospace}code{font-size:13px;white-space:pre-wrap;word-break:break-all}output{display:block}footer{padding:0 4px}label{display:inline-flex;align-items:center;gap:5px}input[type=checkbox]{width:17px;height:17px;accent-color:#12636b}#result-status{font-weight:600}.focus{background:#edf7f5}.pill{padding:3px 8px;border-radius:5px;background:#e3f1ef}a{color:#10646a}.compare{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}.hint{margin-top:12px}.soft{color:#456270}
+@media(max-width:700px){main{padding:18px 10px}section{padding:14px}h1{font-size:22px}h2{font-size:17px}.bar{gap:7px}td,th{padding:6px}button,select{min-height:38px}.grid td:first-child{position:sticky;left:0;background:white}input{font-size:16px}}
+@media print{header .bar,button,textarea,#csv-controls{display:none}body{background:white}main{padding:0}section{break-inside:avoid}.scroll{overflow:visible}td,th{font-size:11px}}
+</style>
+<main>
+<header><div><div class="tag">PH　/　WQ　　离线计算</div><h1>四通道偏差能由什么解释？</h1></div>
+<div class="bar"><button id="field" aria-pressed="true">我的对照</button><button id="demo" aria-pressed="false">教学自检</button></div></header>
+<p class="sub">所有计算都在本机完成。无联网请求，不写入浏览器存储。切换时暂存本页输入，关闭或刷新后清空。</p>
+<div class="note" id="intro"></div>
+<section>
+<div class="compare"><h2>1　录入同一机台、同一配方下的配对 WQ</h2><button id="blank">清空本组输入</button></div>
+<p class="sub">S 为 BF Segment，P 为 BF Polar，D 为斜向分段普通 Mark。B 为可选的第二个 S 条件，例如已知膜厚不同的样片。只在相同通道响应可共用时合并计算。</p>
+<div class="bar hint"><label><input type="checkbox" id="show90"> 加入正交偏振仿真</label><label><input type="checkbox" id="showB"> 加入第二条件 B</label></div>
+<div class="scroll" id="entry"></div>
+<p class="sub">按实际通道顺序，统一 WQ 单位。可从 Excel 粘贴连续多格。低于可靠量测下限或未测的格留空，0 不参与比值。若仿真确实为零且量测显著非零，应单独排查。正交仿真只改变入射电场轴。</p>
+<div id="issues" role="alert" class="bad"></div>
+</section>
+<section>
+<h2>2　用 BF Segment 预测其余 Mark</h2>
+<p class="sub">所需倍率 C = inline ÷ 默认仿真。若每通道只有一个共同倍率，同一列应一致。下表的预测只使用 S 计算倍率。</p>
+<div class="scroll" id="gain"></div>
+<div id="result-status" class="note" aria-live="polite"></div>
+<div class="scroll" id="pred"></div>
+<p class="sub">预测偏差 = 预测值 ÷ inline − 1。先看方向，再与重复量测波动、结构差异和仿真数值误差比较。共同倍率可来自参考归一化或共同膜层，不能单独归因给机台。</p>
+</section>
+<section id="mixPanel" hidden>
+<div class="compare"><h2>3　检验正交偏振混合能否预测第三种结构</h2><label>用 S 和<select id="partner"><option value="P">P 拟合</option><option value="D">D 拟合</option></select></label></div>
+<p id="mixText" class="sub"></p>
+<div class="scroll" id="mix"></div>
+<details><summary>模型假设与解读</summary>
+<p>同一通道内令 Y = G [(1−p) F₀ + p F₉₀]。p 是正交轴非相干入射功率占比。用两个 Mark 的 inline 比值求 p，再由 S 求共同的 G。第三个 Mark 和 B 都不参与校准。若在多个方案之间反复用第三个 Mark 选解，仍需额外独立验证。</p>
+<p>两轴给出相同的跨 Mark 比值时，p 无法确定。两者很近时少量误差就会大幅改变 p。轴间比差取较大的跨 Mark 比值除以较小值再减 1。比差不超过实际误差时，解读为分不开。界外表示按当前点值没有 0 至 100% 的物理解，需再检查不确定度。</p>
+<p>这是对特定机台假设的检查。每个通道各有一个 p 和一个 G，仅用两种结构就可能拟合得很好。还需核实设备允许的偏振范围。相干旋转、出射检偏、有限孔径和背景需要各自的光学计算。</p></details>
+</section>
+<section>
+<h2 id="scanTitle">4　比较材料和仪器的候选仿真</h2>
+<p>每个候选使用同一套材料曲线和机台设定，分别计算 S、P、D。可加入第二个实物条件 B。把仿真值粘贴到下方，每个候选的每个结构占一行。可用逗号或制表符分隔，名称内请勿使用分隔符。</p>
+<div id="csv-controls">
+<div class="bar hint"><button id="template">附加一个空白候选</button><button id="score" class="action">比较候选</button><span class="sub">格式为 case,mark,C1,C2,C3,C4</span></div>
+<textarea id="cases" aria-label="候选仿真值" spellcheck="false" placeholder="case,mark,C1,C2,C3,C4"></textarea></div>
+<div id="errors" role="alert" class="bad"></div>
+<div class="scroll" id="scores"></div>
+<div id="fitinfo" class="sub"></div>
+<details><summary>误差算法与局限</summary>
+<p>默认仿真有正值且 inline 有正值的格为共同评价集合，每一候选必须覆盖。直接误差为 ln(inline / 仿真) 的均方根乘 100。去倍率误差先按通道减去该通道的平均对数比，只汇总至少有两组观测的通道。两项都以对数点表示，较小表示吻合较好。数值小时 1 个对数点约等于 1% 偏差。</p>
+<p>留出误差仅用 S、P 估计每个通道的几何平均倍率，然后在 D 及已勾选的 B 检查预测。若挑选了最小留出误差的候选，它只能算筛选结果。请用未参与选择的新样品再验证。各格等权，未纳入量测协方差，无统计阈值。相邻读数的相关性、近零噪声和自由参数数量都可能影响排序。这里评估离散候选，未做连续优化。</p>
+</details>
+<h3>哪个对照最能区分两个候选？</h3>
+<div class="bar"><label>从<select id="baseCase"></select></label><label>改到<select id="altCase"></select></label></div>
+<div class="scroll" id="signatures"></div>
+<p class="sub">以 S 为参照。上排显示 S 本身的 WQ 变化，后续各排显示同色 Mark / S 比值的相对变化。只需仿真即可比较。共同倍率对比值的预测恒为 0%。对照信号必须明显超过实际误差才有用。仅作虚拟扫描时没有新增量测约束。</p>
+</section>
+<section>
+<h2 id="profileTitle">5　哪些参数值仍与量测相容？</h2>
+<p>每次检查一个参数。给每个候选写一行“候选名,参数相对默认值的变化量”，例如 <code>试验1,-0.05</code>。其余参数可以不同。默认仿真的变化量自动记为 0。给定变化量时，程序找出所有已列方案中最小的去倍率误差。</p>
+<textarea id="levels" spellcheck="false" aria-label="每个候选对应的参数变化量" placeholder="候选名,变化量"></textarea>
+<div class="bar"><label>可接受误差上限 <input id="budget" type="number" min="0" step="any" style="width:9em;padding:5px" placeholder="对数点"></label></div>
+<p class="sub">请从配对复测、仿真收敛和几何不确定度估计上限。留空只比较结果。教学自检按正交入射功率占比变化分组，单位为百分点。</p>
+<div id="levelStatus" role="status"></div>
+<div id="profile" class="scroll"></div>
+<p class="sub">列出的只是网格采样点。若变化量为 0 的组也符合要求，暂时无法证明需要改这个参数。如果没有扫到其他参数的替代解，范围会显得过窄。分组结果不等同于置信区间。请保留多个可行解，用独立样片验证。</p>
+</section>
+<footer>本页只比较已计算的 WQ，不运行电磁求解器。教学自检使用示例结构与合成 inline。任何筛选结果都需要以原始仿真复核。若 B 的其他膜层、密度、材料或机台响应也有变化，请将它们纳入候选。</footer>
+</main>
+<script>
+(()=>{
+"use strict";
+const data={"ref":[[0.001301513092924162,0.0006055525082158448,0.00014767573044850563,0.009300274083919056],[5.040123652379131E-05,0.0004383025218076447,0.0005061195976935903,0.0022076114376246023],[0.0013084322698196076,0.0008587257392406762,0.005938344474150663,0.009452861453593637],[0.0012536491442076078,0.0009458416219249162,9.919376146009853E-05,0.006789789711160531],[0.0009762870554864011,0.0004755975936925988,0.00012132260159302467,0.007802757233479346],[0.0007322799056590887,0.00037377886578493925,9.929891555145806E-05,0.006523651508199275]],"k":[[0.0025200810760181193,0.0010262764849864297,0.0002210418398412496,0.01340726049439771],[9.291007255104108E-05,0.0007574565103304043,0.0007791660523912404,0.00329116679608586],[0.002539063058547568,0.0014474733092555336,0.00892167480457418,0.01368482932221563],[0.002435155930191141,0.0016109281798870132,0.00015285790810847408,0.009785534959991097],[0.0019587684058819054,0.0008302582356739522,0.000186017212938454,0.011491959823244203],[0.001522105993209408,0.0006723017294838628,0.00015590604397060015,0.009815237076565304]],"n":[[0.0012380026767481766,0.0005775484985857817,0.00013300449747260162,0.008513993766461957],[4.7587461555795107E-05,0.00042280848140125626,0.0004680831275498336,0.0020250103524427055],[0.0012361786495178695,0.0008183599859670043,0.005418935298612967,0.00858756493221229],[0.0011796345770285442,0.0008999830814775239,9.43614484731044E-05,0.006234699777768932],[0.0009281445415605957,0.0004543196577655928,0.0001090381274477393,0.007134573318946038],[0.0006958577379107927,0.00035755885755985544,8.905608020399906E-05,0.005957541800447781]],"pr":[[0.0012914646052673362,0.0006127417613219227,0.00015299805820792023,0.009662149171370734],[5.000684806969929E-05,0.00044318832505233695,0.0005195389707288548,0.0022797333490131915],[0.001297666393098991,0.0008676520647274232,0.006134098297314088,0.00981307028851878],[0.0012438817590878363,0.0009578406908245521,0.00010231610058625937,0.0070486794633419815],[0.0009684796418615759,0.0004813064533898159,0.00012541320855492184,0.008093474688725682],[0.0007263044681199242,0.0003783266469316818,0.00010243969246702738,0.006756200992527409]],"mix":[[0.0013231054042325725,0.0005770659173956522,0.00037279110616677907,0.008595736383667384],[0.00010625898081394963,0.0005207380990042176,0.0008467962604565997,0.002009709618810588],[0.0013015919885515333,0.0008608239243088002,0.005816205054423678,0.009700320334223531],[0.0013045528514691522,0.0009179629645301818,0.000190316944035092,0.006233164009777394],[0.0009926375288396743,0.0004532516790006292,0.00030494634279023647,0.007214380470053111],[0.0007446490125918399,0.00035622258132045955,0.00024883832305925283,0.00603372105769975]]}, $=s=>document.getElementById(s), ids=['S','P','D','B'],chs=['C1','C2','C3','C4'];
+const zeros=()=>['','','',''], newRow=()=>[zeros(),zeros(),zeros()], clean=()=>Object.fromEntries(ids.map(id=>[id,newRow()]));
+const draft=clean(),ex=clean(),names=['inline','默认仿真','正交仿真'];
+draft.S[0]=['',.3,1.5,3];draft.S[1]=['',.5,.8,1.6];
+const precise=v=>Number(v.toPrecision(11));
+const real=[0,1,2,5], labs={ref:'默认',k:'试验膜 k−0.15',n:'试验膜 n+0.15',pr:'PR n+0.05',mix:'正交 10%'};
+const header='case,mark,C1,C2,C3,C4',sep=String.fromCharCode(10);
+let csv=[header];
+for(const [ii,m] of ids.entries()){
+  const ix=real[ii], base=data.ref[ix], mix=data.mix[ix];
+  ex[m][0]=mix.map(precise);ex[m][1]=base.map(precise);ex[m][2]=mix.map((v,i)=>precise(10*v-9*base[i]));
+  for(const f of ['k','n','pr','mix'])csv.push([labs[f],m,...data[f][ix].map(precise)].join(','));
+}
+const modes={field:{rows:draft,txt:header,b:false,axis:false,dirty:false,levels:'',budget:''},demo:{rows:ex,txt:csv.join(sep),b:true,axis:true,dirty:false,levels:['k','n','pr','mix'].map(f=>labs[f]+','+(f==='mix'?10:0)).join(sep),budget:''}};
+let mode='field', sets=[], raw={}, visible=[], cells=[], observations=[], count=1;
+const positive=x=>Number.isFinite(x)&&x>0,ratio=(a,b)=>positive(a)&&positive(b)&&positive(a/b)?a/b:null;
+const fmt=v=>Number.isFinite(v)?String(+v.toPrecision(5)):'—';
+const pct=v=>Number.isFinite(v)?(Math.abs(v)<.00005?'0.00':(v>0?'+':'')+(100*v).toFixed(2))+'%':'—';
+function table(target,heads,rows){
+  const t=document.createElement('table'), h=t.createTHead().insertRow();
+  for(const a of heads){const th=document.createElement('th'); th.textContent=a;h.append(th)}
+  const b=t.createTBody();
+  for(const vals of rows){const tr=b.insertRow();for(const v of vals)tr.insertCell().textContent=v}
+  $(target).replaceChildren(t);
+  return t;
+}
+function intro(){
+  const state=modes[mode], el=$('intro');
+  el.className='note'+(mode==='demo'?' warn':'');
+  el.textContent=mode==='field'?(state.dirty?'当前使用本页输入。近零通道请留空。':'仅预填对话中 BF Segment 的近似值。第 1 通道接近零，先留空。填入 P、D 后检验共同倍率。'):'教学自检 · 532、635、780、850 nm，M=28、N=6。原始合成 inline 取 90% 默认轴加 10% 正交轴，G=1。B 是吸收膜厚度增加 10 nm 的 S。未修改时，第三步应回算出约 10%，第四步正交 10% 的误差应接近零。';
+}
+function switchTo(which){
+  mode=which;const state=modes[which];intro();
+  for(const id of ['field','demo'])$(id).setAttribute('aria-pressed',String(id===mode));
+  $('showB').checked=state.b;$('show90').checked=state.axis;$('cases').value=state.txt;
+  $('levels').value=state.levels;$('budget').value=state.budget;
+  $('baseCase').replaceChildren();$('altCase').replaceChildren();drawGrid();
+}
+function drawGrid(){
+  const state=modes[mode];visible=ids.slice(0,state.b?4:3);cells=[];
+  const t=table('entry',['结构','来源',...chs],[]);t.className='grid';const body=t.tBodies[0];
+  for(const m of visible)for(let s=0;s<(state.axis?3:2);s++){
+    const idx=cells.length,tr=body.insertRow();tr.className=s===0?'start measure':'';
+    tr.insertCell().textContent=m;tr.insertCell().textContent=names[s];const line=[];cells.push(line);
+    for(let c=0;c<4;c++){
+      const e=document.createElement('input');e.type='text';e.inputMode='decimal';e.value=state.rows[m][s][c];e.placeholder='—';e.setAttribute('aria-label',[m,names[s],chs[c]].join(' '));
+      e.dataset.pos=[m,s,c].join('-');tr.insertCell().append(e);line.push(e);
+      e.oninput=()=>{state.rows[m][s][c]=e.value;state.dirty=true;intro();update()};
+      e.onpaste=ev=>{
+        const src=ev.clipboardData.getData('text/plain').replace(/\r/g,'').replace(/\n+$/,'');
+        if(!/[\t,\n]/.test(src))return;ev.preventDefault();
+        const pasted=src.split(sep).map(r=>r.split(/[\t,]/));
+        if(pasted.length+idx>cells.length||pasted.some(row=>row.length+c>4)){$('issues').textContent='粘贴区域超过输入框，未改动原值。';return}
+        pasted.forEach((a,j)=>a.forEach((v,k)=>{const q=cells[idx+j][c+k];q.value=v.trim();const [m1,r1,c1]=q.dataset.pos.split('-');state.rows[m1][r1][c1]=q.value}));
+        state.dirty=true;intro();update();
+      }
+    }
+  }
+  $('mixPanel').hidden=!state.axis;$('scanTitle').textContent=(state.axis?'4':'3')+'　比较材料和仪器的候选仿真';$('profileTitle').textContent=(state.axis?'5':'4')+'　哪些参数值仍与量测相容？';update();
+}
+const map4=fn=>chs.map((_,c)=>fn(c));
+function update(){
+  raw={};observations=[];const issues=[];
+  for(const m of visible){
+    raw[m]=modes[mode].rows[m].map((a,s)=>a.map((v,c)=>{
+      const str=String(v).trim(),x=Number(str);
+      if(str&&s<(modes[mode].axis?3:2)&&!positive(x))issues.push(m+' '+names[s]+' '+chs[c]);
+      return positive(x)?x:null;
+    }));
+    for(let c=0;c<4;c++)if(positive(raw[m][0][c])&&positive(raw[m][1][c]))observations.push({m,c,y:raw[m][0][c]});
+  }
+  $('issues').textContent=issues.length?'下列格非正数或格式有误，已排除。'+issues.join('，'):'';
+  const get=m=>map4(c=>ratio(raw[m][0][c],raw[m][1][c]));
+  table('gain',['所需倍率',...chs,'C2 / C4','C3 / C4'],visible.map(m=>{const a=get(m);return [m,...a.map(fmt),fmt(ratio(a[1],a[3])),fmt(ratio(a[2],a[3]))]}));
+  const gain=get('S'), out=[];
+  for(const m of visible.slice(1)){
+    const pred=map4(c=>positive(gain[c])&&positive(raw[m][1][c])?gain[c]*raw[m][1][c]:null);
+    out.push([m+' 预测',...pred.map(fmt)],[m+' 预测偏差',...pred.map((f,c)=>positive(f)&&positive(raw[m][0][c])?pct(f/raw[m][0][c]-1):'—')]);
+  }
+  table('pred',['按 S 换算',...chs],out);
+  const n=observations.length-new Set(observations.map(x=>x.c)).size;
+  $('result-status').textContent='有效配对 '+observations.length+' 组，扣除每通道独立倍率后剩 '+n+' 个对比自由度。'+(n===0?'当前无法用结构间差异检验共同倍率。':'实际能分开的参数还取决于各候选的响应是否足够不同。');
+  if(modes[mode].axis)polar();scoreCases();
+}
+function polar(){
+  const p=$('partner').value,hold=visible.filter(m=>m!==p&&m!=='S');
+  $('mixText').textContent='用 S 和 '+p+' 的比值解出每通道的 p 和 G。再预测 '+hold.join('、')+'。轴间比差越小，解受噪声的影响越大。';
+  const result=map4(c=>{
+    const [y,a,b]=raw.S.map(v=>v[c]),[u,r,t]=raw[p].map(v=>v[c]);
+    const fail=(msg,gap='—')=>[chs[c],gap,msg,'—',...hold.flatMap(()=>['—','—'])];
+    if(![y,a,b,u,r,t].every(positive))return fail('缺输入');
+    const q=u/y,l=r/a,h=t/b,spread=Math.max(l,h)/Math.min(l,h)-1;
+    if(![q,l,h,spread].every(Number.isFinite))return fail('数值超界');
+    const gap=pct(spread);
+    if(spread<1e-9)return fail(Math.abs(q/l-1)<1e-8?'两轴重合':'比值不符',gap);
+    const z=(q-l)/(h-l);
+    if(z< -1e-8||z>1+1e-8)return fail('界外',gap);
+    const w=Math.min(1,Math.max(0,z)),mix=w*a/((1-w)*b+w*a),G=y/((1-mix)*a+mix*b);
+    return [chs[c],gap,(100*mix).toFixed(2)+'%',fmt(G),...hold.flatMap(m=>{
+      const [v,f,g]=raw[m].map(r=>r[c]),est=positive(f)&&positive(g)?G*((1-mix)*f+mix*g):null;
+      return [fmt(est),positive(est)&&positive(v)?pct(est/v-1):'—'];
+    })];
+  });
+  table('mix',['通道','轴间比差','正交占比 p','倍率 G',...hold.flatMap(m=>[m+' 预测',m+' 预测偏差'])],result);
+}
+const avg=v=>v.reduce((a,b)=>a+b,0)/v.length,rms=v=>v.length?100*Math.sqrt(avg(v.map(x=>x*x))):null;
+function evaluate([name,F]){
+  const errors=[], grouped=map4(()=>[]),hold=[],missing=[];
+  for(const {m,c,y} of observations){
+    const f=F[m]?.[c];if(!positive(f)){missing.push(m+chs[c]);continue}
+    const r=Math.log(y)-Math.log(f);errors.push(r);grouped[c].push({m,r});
+  }
+  if(missing.length)return {name,g:null,row:[name,'缺 '+missing.length+' 格','—','—','—']};
+  const left=[],g=grouped.map(v=>{
+    if(!v.length)return '—';
+    const center=avg(v.map(x=>x.r));
+    if(v.length>1)left.push(...v.map(x=>x.r-center));
+    const train=v.filter(a=>['S','P'].includes(a.m));
+    if(train.length===2){
+      const baseline=avg(train.map(x=>x.r));
+      hold.push(...v.filter(a=>!['S','P'].includes(a.m)).map(x=>x.r-baseline));
+    }
+    return fmt(Math.exp(center));
+  });
+  return {name,g:rms(left),row:[name,fmt(rms(errors)),fmt(rms(left)),fmt(rms(hold)),g.join(' / ')]};
+}
+function scoreCases(){
+  const scenarios=new Map(),lines=$('cases').value.replace(/^\uFEFF/,'').split(/\r?\n/),errors=[];
+  for(const [i,line] of lines.entries()){
+    if(!line.trim())continue;
+    const arr=line.split(/[,\t]/).map(s=>s.trim()), [name,mark,...nums]=arr;
+    if(arr.join(',').toLowerCase()===header.toLowerCase())continue;
+    if(arr.length!==6||!name||name==='默认'||!ids.includes(mark)||nums.some(s=>s&&!positive(Number(s)))){errors.push(i+1);continue}
+    if(!scenarios.has(name))scenarios.set(name,{});
+    const obj=scenarios.get(name);
+    if(obj[mark]){errors.push(i+1);continue}
+    obj[mark]=nums.map(z=>z?Number(z):null);
+  }
+  $('errors').textContent=errors.length?'请检查格式、非正值、重复行或保留名“默认”。出错行 '+errors.slice(0,15).join('、')+'。修正前仅显示默认仿真。':'';
+  sets=[['默认',Object.fromEntries(visible.map(m=>[m,raw[m][1]]))],...(errors.length?[]:scenarios)];
+  const scored=sets.map(evaluate).sort((a,b)=>(a.g??Infinity)-(b.g??Infinity));
+  table('scores',['候选','直接误差','去倍率误差','留出误差','拟合所需 G · C1 至 C4'],scored.slice(0,30).map(x=>x.row));
+  $('fitinfo').textContent='误差单位为对数点，越小越吻合。按去倍率误差排序，共 '+sets.length+' 项，最多显示 30 项。留出误差用 S、P 估倍率，用 D、B 检查。横线表示缺少条件。';
+  for(const id of ['baseCase','altCase']){
+    const el=$(id),saved=el.selectedOptions[0]?.textContent;
+    const opts=sets.map(([name],i)=>new Option(name,String(i)));el.replaceChildren(...opts);
+    const found=sets.findIndex(([k])=>k===saved);el.selectedIndex=found>=0?found:(id==='altCase'&&sets.length>1?1:0);
+  }
+  if(sets.length>1&&$('baseCase').value===$('altCase').value)$('altCase').selectedIndex=$('baseCase').selectedIndex===0?1:0;
+  contrasts();profile(scored);
+}
+function profile(scored){
+  const target=$('levelStatus');$('profile').replaceChildren();target.className='note';
+  const txt=$('levels').value.trim(),bound=$('budget').value.trim();
+  const max=bound===''?null:Number(bound);
+  if(!txt){target.textContent='加入多组参数仿真和变化量后可比较。';return}
+  if($('budget').validity.badInput||(max!==null&&(!Number.isFinite(max)||max<0))){target.textContent='误差上限需为非负数。';return}
+  const lineMap=new Map([['默认',0]]),names=new Set(scored.map(v=>v.name)),bad=[];
+  for(const [i,line] of txt.split(/\r?\n/).entries()){
+    if(!line.trim())continue;
+    const cols=line.split(/[,\t]/).map(s=>s.trim()),[name,val]=cols;
+    if(cols.length!==2||!names.has(name)||lineMap.has(name)||val===''||!Number.isFinite(Number(val)))bad.push(i+1);
+    else lineMap.set(name,Number(val));
+  }
+  const absent=scored.filter(({name})=>!lineMap.has(name));
+  if(bad.length||absent.length){target.className='note warn';target.textContent=(bad.length?'候选名无法对应、重复或格式有误，行号 '+bad.slice(0,8).join('、')+'。':'')+(absent.length?'缺少变化量 '+absent.slice(0,5).map(s=>s.name).join('、')+'。':'');return}
+  if(scored.some(x=>x.g===null)){target.textContent='请补全候选仿真，并提供至少两组同色的有效量测和仿真。';return}
+  const byValue=new Map();
+  for(const row of scored){const z=lineMap.get(row.name);if(!byValue.has(z))byValue.set(z,[]);byValue.get(z).push(row)}
+  const sorted=Array.from(byValue).sort((a,b)=>a[0]-b[0]);
+  const accepted=sorted.filter(([v,items])=>max!==null&&items[0].g<=max+1e-10);
+  const summary=max===null?'已按变化量列出各组最小误差。':accepted.length?'与当前上限相容的变化量为 '+accepted.map(a=>a[0]).join('、')+'。'+(accepted.some(a=>a[0]===0)?'默认值仍可行。':'当前已扫范围内未找到默认值的可行解。'):'当前候选都超过上限。先复核假设和范围。';
+  target.textContent=summary+(sorted.length<2?' 只有一个变化量，尚无参数对照。':'');
+  table('profile',['变化量','方案数','最小去倍率误差','对应候选','相容方案数'],sorted.map(([z,items])=>[z,items.length,fmt(items[0].g),items[0].name,max===null?'—':items.filter(v=>v.g<=max+1e-10).length]));
+}
+function contrasts(){
+  if(sets.length<2){$('signatures').textContent='加入候选仿真即可计算。';return}
+  const A=sets[+$('baseCase').value][1],B=sets[+$('altCase').value][1];
+  const z=(m,c)=>ratio(B[m]?.[c],A[m]?.[c]);
+  table('signatures',['相对变化',...chs],visible.map(m=>[m==='S'?'S 本身':m+' / S',...map4(c=>{
+    const x=m==='S'?z(m,c):ratio(z(m,c),z('S',c));return positive(x)?pct(x-1):'—';
+  })]));
+}
+for(const id of ['field','demo'])$(id).onclick=()=>switchTo(id);
+$('showB').onchange=()=>{modes[mode].b=$('showB').checked;drawGrid()};
+$('show90').onchange=()=>{modes[mode].axis=$('show90').checked;drawGrid()};
+$('partner').onchange=polar;
+$('blank').onclick=()=>{if(!confirm('清空当前组的 WQ 和候选？另一组保持不变。'))return;modes[mode].rows=clean();modes[mode].txt=header;modes[mode].dirty=true;modes[mode].levels='';modes[mode].budget='';switchTo(mode)};
+$('score').onclick=scoreCases;
+$('template').onclick=()=>{const name='候选'+count++;$('cases').value+=sep+visible.map(m=>name+','+m+',,,,').join(sep);$('cases').dispatchEvent(new Event('input'));$('cases').focus()};
+$('cases').oninput=()=>{modes[mode].txt=$('cases').value;scoreCases()};
+for(const key of ['levels','budget'])$(key).oninput=()=>{modes[mode][key]=$(key).value;scoreCases()};
+$('baseCase').onchange=contrasts;$('altCase').onchange=contrasts;
+switchTo('field');
+})();
+</script>
+</html>
+
