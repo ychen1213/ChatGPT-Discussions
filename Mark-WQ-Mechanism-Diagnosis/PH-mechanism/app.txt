@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>PH · 三种 Mark 的偏差归因初筛</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#18313f;font:15px/1.62 'Microsoft YaHei',system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1070px;margin:auto;padding:24px 18px 44px}h1,h2,h3,p{margin:0 0 6px}h1{font-size:25px}h2{font-size:19px}h3{font-size:15px}section{background:white;border:1px solid #dae3e4;border-radius:12px;padding:18px 20px;margin:15px 0}.tag{color:#06655e;font-weight:bold;font-size:13px;letter-spacing:.08em}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}.sub,small{color:#4a6571;font-size:13px}.hint{border-left:3px solid #16827e;padding:10px 12px;margin:10px 0;background:#ecf6f4}.warm{background:#fff5e6;border-color:#be7029}button,select,input{font:inherit;color:inherit;max-width:100%;border:1px solid #b1c5c9;border-radius:6px;padding:5px 8px;background:white}button,select{cursor:pointer}button{background:#125d61;color:white;padding:7px 16px}label{max-width:100%}input[type=file]{font-size:13px;display:block;border:0;padding:3px 0}input[type=number]{width:90px}textarea{display:block;font:13px/1.6 Consolas,monospace;white-space:pre;margin:6px 0 12px;padding:8px;width:100%;min-height:84px;resize:vertical;border:1px solid #c0ced1;border-radius:6px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;margin:8px 0;font-size:14px}td,th{padding:7px 10px;border-bottom:1px solid #e0e9eb}td:first-child,th:first-child{text-align:left}th{background:#edf3f4;color:#385260}tbody tr:first-child{background:#eff9f7}summary{cursor:pointer;color:#126160;font-weight:600}details{margin:8px 0}code{overflow-wrap:anywhere}#err{color:#96390d}#call{font-weight:600}#counts{margin-top:6px}.positive{color:#14665e}.negative{color:#95301e}@media(max-width:680px){main{padding:12px 8px}h1{font-size:22px}section{padding:14px 11px}td,th{padding:6px;font-size:13px}}
+</style>
+<main>
+<header class="row"><div><div class="tag">PH　/　归因初筛</div><h1>三个 Mark 能共用一套波长倍率吗？</h1></div>
+<label>数据 <select id="src"><option value="field">现场输入</option><option value="base">自检 A · 只有共同倍率</option><option value="k_low">自检 B · 吸收层 k 降低</option><option value="pol10">自检 C · 正交偏振混入</option><option value="depth_plus">自检 D · 刻深整体偏移</option><option value="depth_spread">自检 E · 刻深分散</option><option value="unknown">自检 F · 候选外的误差</option></select></label></header>
+<div id="intro" class="hint"></div>
+<p class="sub">无联网请求，不写入浏览器存储。现场输入在当前页面内切换自检时保留，刷新即清空。三组通道按实际机台顺序对应 C2、C3、C4。C1 近零，另查有效上限。</p>
+<section><h2>1　准备量测和仿真</h2>
+<div id="user">
+<p>沿用逐点表。S 为 BF Segment，P 为 BF Polar，D 为斜向分段普通 Mark。相同 wafer 与 site 一行，三种结构尽量相邻，先按机台和配方分组。仿真与量测保持相同单位。</p>
+<label>逐点 WQ 表 <input id="siteFile" type="file" accept=".csv,.tsv,.txt"></label><textarea id="points" aria-label="逐点表" spellcheck="false"></textarea>
+<label>代表性结构的仿真表 <input id="modelFile" type="file" accept=".csv,.tsv,.txt"></label><textarea id="library" aria-label="候选仿真表" spellcheck="false"></textarea>
+</div>
+<details><summary>两个表怎样填</summary><p>支持 UTF-8 的逗号或制表符分列，不支持字段内嵌分隔符。wafer 与 site 联合唯一，x、y 可以为空。若同批晶圆不独立，可增加 block 列指定独立批次。每片综合使用三种结构 C2 至 C4 都有效的点，避免通道各自选取不同位置。零值、缺失和非正数会排除整行。失效与信号强弱相关时，完整点的结论也可能有偏。请另查失效率。</p>
+<p>仿真表每行九个 WQ。必须填写 base，代表默认模型。可增加 orth 表示只将各通道入射偏振转 90°。其他候选名称自定，每行使用一套工艺和机台设定，采用三个 Mark 各自的 TEM。空白候选可保留。代表值只有一组时也能算点估计，不产生统计区间。</p></details>
+<div class="row"><label>单个 Mark 的工程容差 <input type="number" min="0" step="any" id="tol" placeholder="可留空"> %</label><button id="run">比较三种结构</button></div>
+<p class="sub">容差 τ 定义为实测与修正仿真之比允许在 1/(1+τ) 至 1+τ 之间。按项目预测要求、数值误差和几何范围选定，尚未确定时留空。请勿把量测重复性直接当作全部容差。</p>
+<div id="err" role="alert"></div><div id="counts" class="sub"></div>
+</section>
+<div id="results" hidden>
+<section><h2>2　检验每色一个公共倍率</h2><p>前三列是各自需要的 inline / 仿真倍率。共同 G 取最大和最小倍率的几何平均，在乘性误差意义下让最差的一项尽量小。</p>
+<div id="base" class="wrap"></div>
+<div id="call" class="hint" aria-live="polite"></div>
+<div id="detail" class="wrap"></div>
+<p class="sub">P/S 与 D/S 是实测相对仿真的同色比值倍数，共同倍率的预测均为 1。若 P/S 与 D/S 同向偏离而 P/D 接近 1，优先核查 S 与另外两者的差异。两种参照也可能一起出错。</p>
+<details><summary>核对跨色比例与各片方向，防止不同晶圆的偏差互相抵消</summary>
+<div id="spectral" class="wrap"></div><p class="sub">C 为量测相对默认仿真的倍率。若一种 Mark 只有跨波长不变的额外倍率，C2/C4、C3/C4 在三个 Mark 间也会接近。每片的 P/S、D/S 都已除以仿真比值。为便于检查，表格仅列最差的 50 片。</p>
+<div id="bywafer" class="wrap"></div></details>
+<details><summary>怎样理解置信范围和判定</summary><p>每片先对同一批配对点取 WQ 算术平均，再对各片均值取对数。对独立组内各片等权，对各独立组等权。对每色三对 Mark 的对数比，按独立组整体重抽样 2000 次。用所有色与配对中最大绝对偏移的第 95 百分位，在三色间构造同时覆盖的探索性误差带。把误差带映射到最少残差 E，E = √(最大所需倍率 / 最小所需倍率) − 1。百分比均为乘性误差，不是 WQ 的百分点。</p>
+<p>容差低于区间下界表示该模型在现有误差假设下不足。容差达到区间上界只表示可以相容。没有复测波动、晶圆之间不独立、工艺漂移或配对错误时，统计区间可能过窄。少于 5 个独立组时本页只显示点估计。这个显示门槛不保证 5 组足够。该区间不含系统性 TEM 和求解误差。候选由当前数据选择后需留新批次复核。</p></details>
+</section>
+<section><h2>3　比较各个物理模型</h2>
+<p>每行的候选都允许重新选择三个公共倍率。残差取三色中最差的一色。直接误差不允许倍率修正。区别度表示该模型相对 base 允许重调倍率后还能留下多少不同，越小越难分开。</p>
+<div id="rank" class="wrap"></div>
+<p class="sub">默认值和备选同时相容时应保留两者。仅一行通过也只能说它在本轮候选中可行。orth 用于偏振检验，不单独计入候选。</p>
+<div id="sensitivity" class="wrap"></div>
+<details><summary>教学候选说明</summary><p>教学结构采用 635、780、850 nm，基准吸收膜 100 nm、n=1.80、k=1.20，刻深 280 nm，PR 厚度 70 nm。k_low 单独改为 1.05。n_high 增加 0.15。PR_n_high 增加 0.05。pol10 取原轴与正交轴 90% 和 10% 的非相干功率混合。depth_plus 与 depth_minus 为刻深增加和减少 3 nm。depth_spread 为一半点 +3 nm、一半点 −3 nm 后的算术平均。教学数据另加公共倍率、片间波动和合成噪声。未知情形额外改了 S2、P3。所有数值只为自检。</p></details>
+</section>
+<section id="pol"><div class="row"><h2>4　单独检验偏振</h2><label>用 S 与 <select id="pair"><option value="3">P 拟合，预测 D</option><option value="6">D 拟合，预测 P</option></select></label></div>
+<p>每色假设为 Y = G × [(1−p) F原轴 + p F正交]。用两种结构求 p 和 G，再预测未用的第三种。只用点估计，结果需要与设备允许的偏振范围及独立复测对照。</p><div class="wrap" id="polar"></div>
+<p class="sub">轴间差是两种结构的仿真强度比在两个偏振轴之间变化的倍数减 1。若变化接近实测和仿真误差，p 可能极不稳定。界外表示当前点值没有 0 至 100% 的解。即使通过，也仅支持这种非相干功率混合的等效解释，不能由此确认机台物理故障。</p>
+</section>
+</div>
+</main><script>
+const demos=__DATA__;
+const $=k=>document.getElementById(k),features=['S2','S3','S4','P2','P3','P4','D2','D3','D4'],marks=['S','P','D'],C=[0,1,2],I=features.map((a,i)=>i);
+const fmt=x=>Number.isFinite(x)?String(+x.toPrecision(5)):'—',pct=x=>Number.isFinite(x)?(100*x).toFixed(2)+'%':'—',pc=x=>pct(Math.expm1(x));
+let Y,F,margin,eps,old='',perWafer=[];
+function parse(text,required){
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(line=>line.split(/[,\t]/).map(z=>z.trim())),header=lines.shift();
+ if(!required.every(k=>header.includes(k))||new Set(header).size!==header.length)throw Error('请核对列名，需有 '+required.join(', '));
+ return lines.filter(a=>a.some(Boolean)).map((r,i)=>{if(r.length>header.length)throw Error('第 '+(i+2)+' 行列数多于表头。');return Object.fromEntries(header.map((k,j)=>[k,r[j]||'']))})
+}
+const positive=v=>Number.isFinite(v)&&v>0;
+function table(id,h,rows){
+ const e=document.createElement('table'),hr=e.createTHead().insertRow();for(let k of h){let cell=document.createElement('th');cell.textContent=k;hr.append(cell)}
+ const b=e.createTBody();for(const row of rows){const r=b.insertRow();for(const item of row){let cell=r.insertCell();cell.textContent=item;if(item==='不足')cell.className='negative';if(item==='相容')cell.className='positive'}}
+ $(id).replaceChildren(e)
+}
+function zero(){return I.map(()=>0)}
+function add(a,b){for(let i=0;i<9;i++)a[i]+=b[i]}
+function avg(v){let x=zero();for(let r of v)add(x,r);return x.map(z=>z/v.length)}
+function logs(r){return r.map(Math.log)}
+function per(z,c){return [z[c],z[c+3],z[c+6]]}
+function diff(z,c){let t=per(z,c);return Math.max(...t)-Math.min(...t)}
+function fit(y,f){
+ const r=y.map((a,i)=>a-Math.log(f[i]));
+ let channels=C.map(c=>{
+  const z=per(r,c),hi=Math.max(...z),lo=Math.min(...z);
+  return {c,z,score:(hi-lo)/2,g:Math.exp((hi+lo)/2),edge:hi-lo<1e-12?'—':marks[z.indexOf(hi)]+' / '+marks[z.indexOf(lo)]}
+ });
+ return {channels,score:Math.max(...channels.map(a=>a.score)),raw:Math.max(...r.map(Math.abs))}
+}
+function prepare(data){
+ const seen=new Set(),ws=new Map();let skip=0;
+ for(const r of data){
+   if(!r.wafer||!r.site||('block' in r&&!r.block))throw Error('wafer、site 或已有的 block 不能留空。');
+   const id=JSON.stringify([r.wafer,r.site]);if(seen.has(id))throw Error('wafer 与 site 重复。先检查并合并同点复测。');seen.add(id);
+   const v=features.map(k=>Number(r[k]));if(!v.every(positive)){skip++;continue}
+   const g=r.block||r.wafer;
+   if(!ws.has(r.wafer))ws.set(r.wafer,{g,x:[]});
+   const w=ws.get(r.wafer);if(w.g!==g)throw Error('同一晶圆存在多个独立组。');w.x.push(v)
+ }
+ if(!ws.size)throw Error('没有九个信号均有效的位置。请检查单位、数据列、近零和量测状态。');
+ const blocks=new Map();perWafer=[...ws].map(([id,w])=>({id,n:w.x.length,Y:logs(avg(w.x))}));
+ for(const w of ws.values()){
+   if(!blocks.has(w.g))blocks.set(w.g,[]);blocks.get(w.g).push(logs(avg(w.x)))
+ }
+ const A=[...blocks.values()].map(avg);Y=avg(A);margin=null;
+ if(A.length>=5){
+  let state=7085;const rng=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
+  const q=[];
+  for(let rep=0;rep<2000;rep++){
+   let z=zero();for(let j=0;j<A.length;j++)add(z,A[Math.floor(rng()*A.length)]);
+   z=z.map((t,i)=>t/A.length-Y[i]);q.push(Math.max(...C.map(c=>diff(z,c))))
+  }
+  q.sort((x,y)=>x-y);margin=q[1899]/2;
+  if(margin<1e-12)margin=null;
+ }
+ $('counts').textContent='使用 '+(data.length-skip)+' 个位置，排除 '+skip+' 行。共 '+ws.size+' 片，'+A.length+' 个独立组。'+(margin===null?'组数少或观察不到组间波动，仅显示点估计。':'区间只反映组间抽样波动。');
+}
+function bounds(x){return margin===null?'—':pc(Math.max(0,x-margin))+' 至 '+pc(x+margin)}
+function call(x){
+ if(eps===null||margin===null)return '未判定';
+ return x-margin>eps?'不足':x+margin<=eps?'相容':'待定'
+}
+function render(){
+ const raw=$('tol').value.trim();if($('tol').validity.badInput||raw!==''&&!(+raw>=0))throw Error('容差请填非负数，或留空。');
+ eps=raw===''?null:Math.log1p(+raw/100);
+ const a=fit(Y,F.get('base'));
+ table('base',['通道','S 倍率','P 倍率','D 倍率','共同 G','最少残差 E','约 95% 范围','结论'],a.channels.map(({c,z,score,g})=>['C'+(c+2),...z.map(v=>fmt(Math.exp(v))),fmt(g),pc(score),bounds(score),call(score)]));
+ table('detail',['通道','P/S','D/S','P/D','最大 / 最小倍率结构'],a.channels.map(({c,z,edge})=>['C'+(c+2),fmt(Math.exp(z[1]-z[0])),fmt(Math.exp(z[2]-z[0])),fmt(Math.exp(z[1]-z[2])),edge]));
+ table('spectral',['结构','C2 / C4','C3 / C4'],marks.map((m,i)=>[m,...[0,1].map(j=>fmt(Math.exp(a.channels[j].z[i]-a.channels[2].z[i]))) ]));
+ const wafer=perWafer.map(w=>({...w,t:fit(w.Y,F.get('base'))})).sort((a,b)=>b.t.score-a.t.score);
+ table('bywafer',['晶圆','位置数','最差 E','P/S 2','D/S 2','P/S 3','D/S 3','P/S 4','D/S 4'],wafer.slice(0,50).map(w=>[w.id,w.n,pc(w.t.score),...w.t.channels.flatMap(({z})=>[fmt(Math.exp(z[1]-z[0])),fmt(Math.exp(z[2]-z[0]))])]));
+ const action={'相容':'汇总数据与各色公共倍率相容。先核对各片方向，再查共同膜层和参考归一化。','不足':'共同倍率解释不了全部偏差。先查偏振、目标级次与实际接收，再比较几何和膜系。','待定':'抽样区间跨过工程容差。保留共同倍率假设，增加独立批次或降低测量误差。','未判定':'暂无充分依据判定。请对照项目容差、误差预算和独立批次。'};
+ $('call').textContent='汇总后最差为 C'+(a.channels.find(x=>x.score===a.score).c+2)+'，残差 '+pc(a.score)+'。'+action[call(a.score)];
+ const arr=[...F].filter(([name])=>name!=='orth').map(([name,f])=>{
+   const a=fit(Y,f),b=fit(logs(f),F.get('base'));return {name,a,b}
+ });
+ arr.sort((x,y)=>x.a.score-y.a.score);
+ table('rank',['模型','直接误差','C2 残差','C3 残差','C4 残差','最差 E','约 95% 范围','结论'],arr.map(({name,a})=>[name,pc(a.raw),...a.channels.map(t=>pc(t.score)),pc(a.score),bounds(a.score),call(a.score)]));
+ table('sensitivity',['模型与 base 的区别度','C2','C3','C4'],arr.map(({name,b})=>[name,...b.channels.map(t=>pc(t.score))]));
+ $('pol').hidden=!F.has('orth');if(F.has('orth'))polar()
+}
+function polar(){
+ const u=+$('pair').value,v=u===3?6:3,B=F.get('base'),O=F.get('orth');
+ const rows=C.map(c=>{
+   const l=B[u+c]/B[c],h=O[u+c]/O[c],r=Math.exp(Y[u+c]-Y[c]),gap=Math.max(l,h)/Math.min(l,h)-1;
+   let a=['C'+(c+2),pct(gap)];
+   if(![l,h,r,gap].every(positive)||gap<1e-9)return [...a,'不可分','—','—','—'];
+   const w=(r-l)/(h-l);
+   if(w< -1e-8||w>1+1e-8)return [...a,'界外','—','—','—'];
+   const z=Math.max(0,Math.min(1,w)),p=z*B[c]/((1-z)*O[c]+z*B[c]);
+   const f=j=>(1-p)*B[j]+p*O[j],G=Math.exp(Y[c])/f(c),pred=G*f(v+c);
+   return [...a,pct(p),fmt(G),fmt(pred),pct(pred/Math.exp(Y[c+v])-1)]
+ });
+ const tag=v===6?'D':'P';
+ table('polar',['通道','轴间差','正交占比 p','倍率 G',tag+' 预测',tag+' 预测 / 实测 − 1'],rows)
+}
+function go(){
+ $('err').textContent='';$('results').hidden=true;$('counts').textContent='';
+ try{
+ const src=$('src').value,field=src==='field';
+ const data=parse(field?$('points').value:demos[src],['wafer','site',...features]);
+ const sims=parse(field?$('library').value:demos.models,['model',...features]);
+ F=new Map();
+ for(let s of sims){
+   if(features.every(k=>s[k]===''))continue;
+   let f=features.map(k=>Number(s[k]));if(!s.model||F.has(s.model)||!f.every(positive))throw Error('仿真模型名需唯一，每行九个数必须为正。');F.set(s.model,f)
+ }
+ if(!F.has('base'))throw Error('缺少名为 base 的默认仿真。');
+ prepare(data);render();$('results').hidden=false
+ }catch(e){$('err').textContent=e.message}
+}
+function reset(){$('results').hidden=true;$('counts').textContent='输入已变化，请重新计算。';$('err').textContent=''}
+function source(){
+ const field=$('src').value==='field';
+ $('user').hidden=!field;$('tol').value=field?old:'5';reset();$('counts').textContent='';
+ $('intro').className=field?'hint':'hint warm';
+ $('intro').textContent=field?'第一轮只需逐点 WQ 和三种结构的默认仿真。第二轮再增加正交偏振或其他候选。首轮只检验均值偏差，片内波动来源要分开检查。':'自检使用教学 RCWA 和合成量测，10 片共 240 个位置。5% 只用于演示。自检 B 可观察真正改了 k 时，默认模型配合共同倍率仍可能通过。';
+ if(!field)go()
+}
+for(let [a,b] of [['siteFile','points'],['modelFile','library']]){
+ $(a).onchange=async e=>{if(e.target.files[0]){try{$(b).value=await e.target.files[0].text();reset()}catch(e){$('err').textContent=e.message}}};$(b).oninput=reset
+}
+$('points').value='wafer,site,x,y,'+features.join(',')+'\n';
+$('library').value='model,'+features.join(',')+'\nbase,,,,,,,,,\north,,,,,,,,,';
+$('run').onclick=go;$('src').onchange=source;$('pair').onchange=polar;
+$('tol').oninput=()=>{if($('src').value==='field')old=$('tol').value;if(!$('results').hidden){try{render();$('err').textContent=''}catch(e){reset();$('err').textContent=e.message}}};
+source()
+</script></html>
