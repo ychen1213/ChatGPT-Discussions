@@ -1,0 +1,15 @@
+metric,value
+raw,3096
+dupe,6
+unique_rows,3090
+R1,2658
+R2,432
+primary_sites,222
+C1,666
+C1LT,666
+coordinate,6
+invalid,6
+missing,6
+complete,204
+repeat_pairs,36
+sigma_median,0.8329405676228022
