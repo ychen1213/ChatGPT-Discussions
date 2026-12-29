@@ -1,0 +1,113 @@
+<section id="polar-h-test">
+  <style>
+  #polar-h-test{display:grid;gap:12px}
+  #polar-h-test .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(271px,100%),1fr));gap:16px}
+  #polar-h-test .pair>div{min-width:0}
+  #polar-h-test .keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+  #polar-h-test .keys span{display:inline-flex;align-items:center;gap:6px}
+  #polar-h-test .key{display:inline-block;width:21px;border-top:2.5px solid var(--viz-series-1)}
+  #polar-h-test .key.dots{width:8px;height:8px;border:2px solid var(--viz-series-2);border-radius:50%}
+  #polar-h-test .key.slide{border-top:2.5px dashed var(--viz-series-3)}
+  #polar-h-test .sliderhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  </style>
+  <div>
+    <h3>BF Polar · 改变吸收膜与移动刻深曲线</h3>
+    <div class="text-small text-muted">RCWA 示例　基准 n = 1.80，k = 1.20，d = 100 nm</div>
+  </div>
+  <div class="keys text-small">
+    <span><i class="key"></i>仅改 k 至 1.23</span>
+    <span><i class="key dots"></i>仅改膜厚至 102.23 nm</span>
+    <span><i class="key slide"></i>仅改 Si 刻深</span>
+  </div>
+  <div class="viz-row">
+    <div role="group" aria-label="纵轴" class="viz-row">
+      <button type="button" class="btn" data-display="delta" aria-pressed="true">WQ 变化量</button>
+      <button type="button" class="btn" data-display="raw" aria-pressed="false">WQ 原值</button>
+    </div>
+    <label class="form-label">波长组合
+      <select class="form-select" id="polar-pair">
+        <option value="635,850">635 / 850 nm</option>
+        <option value="532,780">532 / 780 nm</option>
+      </select>
+    </label>
+  </div>
+  <div class="pair">
+    <div><div id="pht-a" data-visualize-await-ready></div><div class="text-small tabular-nums" id="pht-note-a"></div></div>
+    <div><div id="pht-b" data-visualize-await-ready></div><div class="text-small tabular-nums" id="pht-note-b"></div></div>
+  </div>
+  <div>
+    <div class="sliderhead">
+      <label class="form-label" for="pht-offset">两条曲线共用的 Si 刻深偏移</label>
+      <output id="pht-value" class="tabular-nums" for="pht-offset">+2.50 nm</output>
+    </div>
+    <input type="range" class="form-range" min="-5" max="5" step="0.01" value="2.5" id="pht-offset">
+    <div class="sliderhead text-muted text-small"><span>−5 nm</span><span>0</span><span>+5 nm</span></div>
+  </div>
+</section>
+<script type="module">
+import * as Plot from "https://persistent.oaistatic.com/plugins/visualize/charts/1.13.7/plot.js"
+const root=document.getElementById("polar-h-test")
+const db={"532":{"base":[0.045410842,0.040274532,0.033570932,0.026069964,0.018578273,0.01185969,0.006566282,0.003171012,0.001911409,0.002767584,0.00548882,0.009656477,0.014752823,0.020211769,0.02544928,0.029889701,0.033008306,0.034399945,0.03386366,0.031473003,0.027593631],"cap_k":[0.016313595,0.01039631,0.005740519,0.002761116,0.001664721,0.002430802,0.004835651,0.008508511,0.012992939,0.017791835,0.022393922,0.02629594,0.029038737],"fit_d":[0.016337114,0.010430411,0.005776315,0.002791399,0.00168508,0.002440156,0.004836083,0.0085042,0.012988291,0.017789418,0.022393075,0.026292807,0.029027973]},"635":{"base":[0.157966166,0.166999288,0.170081051,0.166988313,0.158066791,0.144151232,0.1264265,0.106266465,0.085086733,0.064234487,0.044920863,0.028185959,0.014878657,0.005634592,0.000845285,0.000625911,0.004800428,0.012922115,0.024332898,0.038245401,0.053821257],"cap_k":[0.142088672,0.129566584,0.113606664,0.095452004,0.07638406,0.057621271,0.040256736,0.025226283,0.013290753,0.005017162,0.000752019,0.000593167,0.004376867],"fit_d":[0.141496662,0.129028048,0.113159944,0.095118058,0.076165003,0.057503177,0.040215078,0.025232113,0.013316084,0.005038707,0.000753227,0.000565028,0.004318095]},"780":{"base":[0.032619381,0.020022433,0.012530394,0.009336812,0.009632867,0.012683112,0.01786432,0.024676585,0.032737821,0.041771245,0.051592391,0.062099201,0.07326627,0.08514245,0.097849539,0.111578379,0.126577434,0.143128067,0.161500949,0.181890454,0.204329369],"cap_k":[0.008766239,0.011616611,0.016405767,0.022672743,0.030066663,0.038334864,0.047310534,0.056903191,0.067093031,0.077928438,0.089524596,0.102059816,0.115765098],"fit_d":[0.008802716,0.011598088,0.016340094,0.022575309,0.029957876,0.038237711,0.047248477,0.056898478,0.067165432,0.078094339,0.089796333,0.102445109,0.116266382]},"850":{"base":[0.017757992,0.008246174,0.00488008,0.007910621,0.017570574,0.034057321,0.057499903,0.087913229,0.12514453,0.168819528,0.218297521,0.272645008,0.3306358,0.390781628,0.451391659,0.510653496,0.566724127,0.617818357,0.662284853,0.698664959,0.725734946],"cap_k":[0.016293504,0.031507542,0.053129986,0.081177505,0.115513413,0.155797567,0.20144437,0.251597833,0.30513109,0.360674199,0.416668807,0.471442856,0.523294619],"fit_d":[0.016227227,0.031464795,0.05314154,0.08127759,0.115736305,0.156174112,0.201998859,0.252345593,0.306077071,0.361812607,0.41798362,0.472908862,0.524878594]}}
+const get=id=>root.querySelector("#"+id)
+const slider=get("pht-offset"), group=get("polar-pair"),buttons=Array.from(root.querySelectorAll("[data-display]"))
+const views=[], fields=["a","b"]
+let display="delta", delta=2.5, wl=["635","850"]
+const signed=x=>(x>0?"+":"")+x.toFixed(2)
+function interpolate(a,t){
+  const j=Math.floor(t),u=t-j
+  return -a[j-1]*u*(u-1)*(u-2)/6+a[j]*(u+1)*(u-1)*(u-2)/2-a[j+1]*(u+1)*u*(u-2)/2+a[j+2]*(u+1)*u*(u-1)/6
+}
+function plotSettings(i){
+  const w=wl[i], d=db[w], change=display==="delta"
+  const rows=d.cap_k.map((k,j)=>{
+    const ref=d.base[j+4], zero=change?ref:0
+    return {h:250+5*j,k:k-zero,thick:d.fit_d[j]-zero,depth:interpolate(d.base,j+4+delta/5)-zero,ref:ref-zero}
+  })
+  const cols=Plot.designSystem.series
+  const p=rows[6]
+  const dif=y=>(100*(y-p.ref)/d.base[10])
+  get("pht-note-"+fields[i]).textContent="H = 280 nm　改 k "+signed(dif(p.k))+"%　改刻深 "+signed(dif(p.depth))+"%"
+  const vals=rows.flatMap(r=>[r.k,r.thick,r.depth,r.ref])
+  const extent=change?Math.max(.00001,...vals.map(Math.abs))*1.1:Math.max(...vals)*1.08
+  const detail=field=>r=>r.h+" nm · "+r[field].toFixed(6)+(change?" 个百分点":"%")
+  return {
+    title:w+" nm",height:218,marginLeft:56,marginRight:16,marginBottom:44,
+    x:{label:"Si 刻深 H (nm)",ticks:[250,265,280,295,310],domain:[248,312],tickFormat:"d"},
+    y:{label:change?"ΔWQ (百分点)":"WQ (%)",grid:true,ticks:5,domain:change?[-extent,extent]:[0,extent]},
+    marks:[
+      Plot.ruleY([0],{stroke:"currentColor",strokeOpacity:.42}),
+      Plot.ruleX([280],{stroke:"currentColor",strokeOpacity:.27,strokeDasharray:"3,3"}),
+      Plot.lineY(rows,{x:"h",y:"depth",stroke:cols[2],strokeWidth:2,strokeDasharray:"6,4",tip:true,title:detail("depth")}),
+      Plot.lineY(rows,{x:"h",y:"k",stroke:cols[0],strokeWidth:2.3,tip:true,title:detail("k")}),
+      Plot.dot(rows,{x:"h",y:"thick",stroke:cols[1],fill:"none",strokeWidth:1.65,r:3.4,tip:true,title:detail("thick")})
+    ]
+  }
+}
+function draw(){
+  group.value=wl.join(",")
+  slider.value=String(delta)
+  get("pht-value").textContent=signed(delta)+" nm"
+  for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.display===display))
+  for(let i=0;i<2;i++){
+    const opts=plotSettings(i)
+    if(views[i])views[i].update(opts)
+    else views[i]=Plot.mount(get("pht-"+fields[i]),opts)
+  }
+}
+function restore(s){
+  const obj=s?.modelContent||{}
+  delta=Number.isFinite(obj.shiftNm)&&Math.abs(obj.shiftNm)<=5?obj.shiftNm:2.5
+  wl=obj.pair==="532,780"?["532","780"]:["635","850"]
+  display=s?.privateContent?.axis==="raw"?"raw":"delta"
+  draw()
+}
+function save(){
+  window.openai?.setWidgetState?.({modelContent:{shiftNm:delta,pair:wl.join(",")},privateContent:{axis:display}})?.catch(()=>{})
+}
+slider.addEventListener("input",()=>{delta=slider.valueAsNumber;draw()})
+slider.addEventListener("change",save)
+group.addEventListener("change",()=>{wl=group.value.split(",");draw();save()})
+for(const b of buttons)b.addEventListener("click",()=>{display=b.dataset.display;draw();save()})
+window.addEventListener("openai:set_globals",event=>{if(event.detail?.globals && "widgetState" in event.detail.globals)restore(event.detail.globals.widgetState)})
+restore(window.openai?.widgetState)
+</script>
