@@ -1,0 +1,10 @@
+part,left,right,sites,undirected_pairs
+train,T01,T02,31,41
+train,T03,T04,31,46
+train,T05,T06,31,44
+train,T07,T08,31,39
+train,T09,T10,31,42
+train,T11,T12,31,40
+test,V01,V02,31,42
+test,V03,V04,31,43
+test,V05,V06,31,45
