@@ -1,0 +1,3255 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PCA · Mark 刻深与吸收层厚度</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="PCA · Mark 刻深与吸收层厚度" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;PCA · Mark 刻深与吸收层厚度&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header&#x27;s clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] &gt; body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role=&quot;tooltip&quot;], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection=&quot;available&quot;]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection=&quot;current&quot;],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  &gt; :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot&#x27;s outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend &gt; g &gt; [data-plot-highlight=&quot;guide&quot;] + circle[data-plot-highlight=&quot;point&quot;]:last-child,
+.viz-scatter-trend:not(:focus-visible) &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout &gt; strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout &gt; span:has(&gt; b),
+:root .tooltip.viz-readout &gt; span:has(&gt; b) &gt; b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading=&quot;single&quot;] &gt; span &gt; .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout &gt; span &gt; i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$=&quot;%&quot;])) {
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) &gt; body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  // The preview shell owns image writes. Match the Page host&#x27;s one trusted
+  // menu click, then pass only that PNG over a single-use reply port. Capture
+  // the browser methods before the authored fragment can replace them.
+  if (initialGlobals.copyCapability) {
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const path = Event.prototype.composedPath;
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const matches = Element.prototype.matches;
+    const label = getPrototypeGetter(Node.prototype, &quot;textContent&quot;);
+    const phase = getPrototypeGetter(Event.prototype, &quot;eventPhase&quot;);
+    const now = performance.now.bind(performance);
+    const send = parentWindow.postMessage.bind(parentWindow);
+    const Channel = MessageChannel;
+    let click;
+    globalThis.addEventListener(
+      &quot;click&quot;,
+      (event) =&gt; {
+        if (!event.isTrusted) return;
+        click = undefined;
+        const nodes = apply(path, event, []);
+        for (let i = 0; i &lt; nodes.length; i++) {
+          const node = nodes[i];
+          if (
+            node instanceof Element &amp;&amp;
+            apply(matches, node, [
+              &#x27;[role=&quot;menu&quot;]:popover-open &gt; button[role=&quot;menuitem&quot;][data-dashboard-action=&quot;copyImage&quot;]:enabled:not([aria-disabled=&quot;true&quot;])&#x27;,
+            ]) &amp;&amp;
+            apply(label, node, []) === &quot;Copy as image&quot;
+          ) {
+            click = { event, used: false, expires: now() + 5000 };
+            return;
+          }
+        }
+      },
+      true,
+    );
+    globalThis.addEventListener(
+      &quot;visualization-copy-image&quot;,
+      (event) =&gt; {
+        const current = click;
+        if (
+          !current ||
+          current.used ||
+          !current.event.isTrusted ||
+          !apply(phase, current.event, [])
+        )
+          return;
+        current.used = true;
+        const { port1, port2 } = new Channel();
+        const receipt = new Promise((resolve, reject) =&gt; {
+          const timer = globalThis.setTimeout(() =&gt; {
+            port1.close();
+            resolve(false);
+          }, 5500);
+          port1.onmessage = ({ data }) =&gt; {
+            globalThis.clearTimeout(timer);
+            port1.close();
+            if (data !== true &amp;&amp; current !== click)
+              reject(new Error(&quot;Copy superseded&quot;));
+            else resolve(data === true ? undefined : false);
+          };
+        });
+        // In WebKit only a window message sent during the click, before PNG
+        // encoding or a MessagePort hop, carries the browser&#x27;s user gesture.
+        send(
+          {
+            type: &quot;dashboard-copy-image&quot;,
+            capability: initialGlobals.copyCapability,
+          },
+          &quot;*&quot;,
+          [port2],
+        );
+        event.detail.respondWith(receipt);
+        Promise.resolve(event.detail.png).then(
+          (png) =&gt;
+            port1.postMessage(
+              current === click &amp;&amp; now() &lt;= current.expires ? png : null,
+            ),
+          () =&gt; port1.postMessage(null),
+        );
+      },
+      true,
+    );
+  }
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const bindingElement = document.getElementById(&quot;codex-visualization-bindings&quot;);
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const fileElement = document.getElementById(&quot;codex-preview-files&quot;);
+  const connectorGlobals = {};
+  if (bindingElement != null || mockElement != null || fileElement != null) {
+    const bindings = parse(bindingElement?.textContent ?? &quot;{}&quot;);
+    bindingElement?.remove();
+    const values = new Map();
+    for (const [name, binding] of Object.entries(bindings)) {
+      if (binding.type === &quot;json&quot;) values.set(name, structuredClone(binding.value));
+    }
+    const pending = [bindings];
+    while (pending.length) {
+      const object = pending.pop();
+      Object.freeze(object);
+      for (const child of Object.values(object)) {
+        if (child !== null &amp;&amp; typeof child === &quot;object&quot;) pending.push(child);
+      }
+    }
+    const updates = [];
+    if (mockElement != null) {
+      const mocks = Object.entries(parse(mockElement.textContent));
+      mockElement.remove();
+      for (const [name, value] of mocks) {
+        values.set(name, value);
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;json&quot;, value } });
+      }
+    }
+    if (fileElement != null) {
+      const files = parse(fileElement.textContent);
+      fileElement.remove();
+      const blobs = new Map();
+      const urls = [];
+      for (const [name, binding] of Object.entries(bindings)) {
+        if (binding.type !== &quot;file&quot; || !hasOwn(files, binding.path)) continue;
+        const file = files[binding.path];
+        let blob = blobs.get(binding.path);
+        if (blob == null) {
+          const bytes = Uint8Array.fromBase64?.(file.base64) ??
+            Uint8Array.from(atob(file.base64), (char) =&gt; char.charCodeAt(0));
+          blob = new Blob([bytes], { type: file.mimeType });
+          blobs.set(binding.path, blob);
+        }
+        const url = URL.createObjectURL(blob);
+        urls.push(url);
+        values.set(name, { name: file.name, blob, url });
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;file&quot;, ...file } });
+      }
+      globalThis.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        // A persisted pagehide can restore this same document and its subscriptions.
+        if (event.persisted) return;
+        for (const url of urls) URL.revokeObjectURL(url);
+        urls.length = 0;
+      });
+    }
+    if (mockElement != null || fileElement != null) connectorGlobals.visualizationData = { updates };
+    connectorGlobals.visualization = {
+      get bindings() {
+        return bindings;
+      },
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current value once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;div id=&quot;ph-pca-sources&quot;&gt;
+  &lt;style&gt;
+    #ph-pca-sources{display:grid;gap:12px}
+    #ph-pca-sources .p-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,246px),1fr));gap:16px}
+    #ph-pca-sources .p-plot{min-width:0}
+    #ph-pca-sources .p-plot svg{display:block;width:100%;height:212px;overflow:visible}
+    #ph-pca-sources .p-top{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px}
+    #ph-pca-sources .p-key{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px}
+    #ph-pca-sources .p-heading{margin-right:65px}
+  &lt;/style&gt;
+  &lt;div class=&quot;p-heading&quot;&gt;
+    &lt;h3&gt;主成分得分与实际设定的片内变化&lt;/h3&gt;
+    &lt;div class=&quot;text-small text-muted&quot;&gt;合成数据 · 12 片训练 · 6 片验证，共 204 个验证点&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;viz-controls&quot;&gt;
+    &lt;div class=&quot;viz-row&quot; role=&quot;group&quot; aria-label=&quot;主成分&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-pc=&quot;1&quot; aria-pressed=&quot;true&quot;&gt;PC1&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-pc=&quot;2&quot; aria-pressed=&quot;false&quot;&gt;PC2&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;label class=&quot;form-check form-switch&quot;&gt;
+      &lt;input class=&quot;form-check-input&quot; id=&quot;ph-pca-gain&quot; type=&quot;checkbox&quot;&gt;
+      &lt;span class=&quot;form-check-label&quot;&gt;全部 Mark 的第三色 WQ ×2&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;p-key tabular-nums text-small&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;span&gt;BF Segment 第三色均值 &lt;b id=&quot;ph-pca-mean&quot;&gt;&lt;/b&gt;&lt;/span&gt;
+    &lt;span&gt;相对原始得分的最大变化 &lt;b id=&quot;ph-pca-diff&quot;&gt;&lt;/b&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;p-pair&quot;&gt;
+    &lt;div class=&quot;p-plot&quot;&gt;
+      &lt;div class=&quot;p-top&quot;&gt;&lt;span&gt;Mark 刻深偏移 (nm)&lt;/span&gt;&lt;b class=&quot;tabular-nums&quot; id=&quot;ph-pca-rh&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+      &lt;svg role=&quot;img&quot; id=&quot;ph-pca-h&quot;&gt;&lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;p-plot&quot;&gt;
+      &lt;div class=&quot;p-top&quot;&gt;&lt;span&gt;吸收层厚度偏移 (nm)&lt;/span&gt;&lt;b class=&quot;tabular-nums&quot; id=&quot;ph-pca-rd&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+      &lt;svg role=&quot;img&quot; id=&quot;ph-pca-d&quot;&gt;&lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;p-key text-small text-muted&quot;&gt;&lt;span id=&quot;ph-pca-score&quot;&gt;&lt;/span&gt;&lt;span&gt;每点为一个配对位置&lt;/span&gt;&lt;span&gt;r 为 Pearson 相关系数&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(()=&gt;{
+  const root=document.getElementById(&#x27;ph-pca-sources&#x27;);
+  const el=id=&gt;root.querySelector(&#x27;#ph-pca-&#x27;+id);
+  const rows=[[1,-1.25,0.9957247928306184,0.00030164898,0.00163971641,0.03450656641,0.00077967917,0.00132496419,0.00488832653,0.0006593107300000001,0.017804094479999998,0.03481637578],[1,-0.5683451980902531,1.5886344616641002,0.00031593827999999995,0.00152046576,0.03326177738,0.0007361980099999999,0.0013656975199999998,0.00504635705,0.0006555145199999999,0.01699292563,0.0346113449],[1,-0.7878928047077961,0.309426102266125,0.00032626954,0.00160100999,0.03486622513,0.0007939498100000001,0.00137308199,0.00516492409,0.00069528441,0.01793127447,0.035620469259999996],[1,-0.556324510714222,0.623931473069455,0.00032877564999999996,0.00156661253,0.03460892101,0.0007695919699999999,0.0013969746,0.0051608224,0.00068682492,0.01789910892,0.03475669379],[1,-0.4482324954231814,1.0974493748459586,0.00032491497,0.00153899506,0.033993143520000005,0.00074291061,0.0013764141099999998,0.0050576705700000005,0.00067971572,0.01739293498,0.03463701528],[1,-0.21719430554753733,1.1159535489806138,0.00033149646,0.00149075486,0.03380275737,0.00073565719,0.00138324172,0.00518460342,0.0006751708800000001,0.017567678019999998,0.03406043104],[1,0.22500957032363045,1.178037238888776,0.00034353886,0.00143596377,0.0339231158,0.0007163029,0.00141123643,0.005329976910000001,0.0006895970499999999,0.01712544512,0.03435536763],[1,-0.21179019426970094,-0.12990819010004612,0.00034882994000000003,0.0015562631900000001,0.03424016469,0.00077830046,0.0014169426800000001,0.00522417196,0.00071050414,0.0177696695,0.035321131060000004],[1,-0.3237463297335399,0.23094693744903702,0.00033948253999999996,0.0015336727999999999,0.03400585692,0.0007672892000000001,0.00140193654,0.00522242141,0.00069786496,0.017732317,0.03540935419],[1,-0.07822110367473867,0.639811699211333,0.00034313299,0.0015036487,0.0338976351,0.0007527869700000001,0.00138770465,0.00525824559,0.00070628608,0.01753885787,0.034933205009999996],[1,0.2509696954274035,0.6128298830551145,0.00035235939,0.00148229511,0.03407076552,0.00073060163,0.00142725403,0.0054065914699999995,0.00070900277,0.01731992977,0.03473033146],[1,0.3432528522051683,0.5204552979400255,0.00035442852,0.0014452104199999998,0.034138346,0.00074778401,0.0014692845299999998,0.0053854505,0.00070107221,0.01746090707,0.03481314272],[1,0.7515842580316977,0.32689997548310096,0.00037422016000000004,0.0014217112800000002,0.03378736183,0.0007370228,0.00145957496,0.00550489348,0.00071982639,0.01724067608,0.03449127228],[1,0.27023444589014556,-0.2026237537988503,0.0003621136,0.00149861579,0.03420098065,0.0007855138,0.00147488444,0.0054621248899999995,0.00072906426,0.01774044361,0.03492998577],[1,0.09718812086042145,0.09969724501591276,0.00035825019,0.00148659805,0.034468879019999996,0.00076598136,0.0014290791999999998,0.00536381664,0.00071595348,0.01736994078,0.03507496717],[1,0.0985508957697842,0.14553321983022452,0.00036164718,0.00147512525,0.03445634983,0.0007743078000000001,0.00144250728,0.00534801754,0.00071956454,0.01778161718,0.03475795729],[1,0.26070613401086984,0.1736298535690876,0.00035761991,0.001456819,0.03415255817,0.00075257221,0.00146236914,0.00540637161,0.00072382794,0.01737861279,0.03511184234],[1,0.2574857014497823,-0.01821351125894878,0.00036163654000000004,0.00146255292,0.03387467541,0.00076421664,0.0014516441899999999,0.005322366429999999,0.00073168049,0.01748524711,0.03449977178],[1,0.641160531109557,-0.30969775248745013,0.00038265570999999996,0.00144710138,0.03440645666,0.0007547031799999999,0.00148289856,0.005493012750000001,0.00074537644,0.01771835872,0.03494816217],[1,0.4716508635755281,-0.47026676900118747,0.00038078286,0.00146550294,0.03412834492,0.00075993514,0.00149322669,0.00558873884,0.00074261089,0.01764814814,0.03500001784],[1,0.29845848414062476,-0.13836683509297268,0.00036933952,0.0014810933300000001,0.034274017149999995,0.00075551894,0.00148072798,0.00540300187,0.0007313369000000001,0.01767731274,0.035297309810000004],[1,0.1843918278884844,-0.06729799204256681,0.00036224165,0.0014777796200000002,0.033604981060000004,0.0007615263399999999,0.00145566813,0.00536957007,0.00071852677,0.01764741256,0.034995374190000005],[1,0.17330534560038513,-0.1486839345121603,0.00036652036,0.00147532559,0.03429183292,0.00077228424,0.0014454730800000002,0.005396625739999999,0.00072797493,0.01793760141,0.03473930723],[1,0.23978328309115404,-0.38107837411759093,0.00036376238999999996,0.00148015489,0.03387188975,0.0007692573,0.001477715,0.005513502890000001,0.00074043697,0.01777678169,0.03508013258],[1,0.3356857805601017,-0.7947068667773277,0.00038181624999999997,0.00150248241,0.03469691883,0.00079095545,0.00150075919,0.00558339383,0.00077338497,0.017972192119999997,0.0355274704],[1,0.4303391690076364,-1.0919954451108231,0.00038600550999999994,0.0014926535899999998,0.03423494748,0.0007970797,0.0015178877900000002,0.00565091722,0.00077073057,0.01814111102,0.035323861660000004],[1,0.4269191246693998,-0.5049122130887929,0.00037763565,0.00148264228,0.03437391564,0.0007765494300000001,0.00148983183,0.00563682563,0.00073919162,0.01816157446,0.03507539774],[1,0.1791325002357917,-0.5437427238967504,0.00036636637,0.00151395858,0.03505982654,0.00078690515,0.0014705463799999999,0.00539440114,0.0007242231400000001,0.01765217324,0.03518374679],[1,-0.010169613526796278,-0.6334401124960558,0.00036514678000000003,0.00153942621,0.035264667529999995,0.00080413666,0.00146550616,0.00545289292,0.0007454817,0.01807162844,0.03530248266],[1,0.00627526510335855,-0.8302168707308125,0.00037542483,0.00154682554,0.03484149517,0.00081262769,0.0014905312400000001,0.00549538956,0.00074323234,0.018234692139999998,0.03537988812],[1,0.016463382561321228,-1.4604171885013786,0.00037616974999999997,0.00156924123,0.03507100569,0.00082848256,0.00149849411,0.00550998943,0.00076081126,0.01866181597,0.03576494336],[1,-0.008079968085506529,-0.8138515600109422,0.00037309813999999997,0.00153957183,0.034684962970000004,0.0007967114,0.0014641799999999998,0.00544019188,0.0007492054300000001,0.018488370599999998,0.0354509857],[1,-0.2605062323301666,-1.2975411731602866,0.00036920544,0.0016007010199999999,0.03503301895,0.00085226965,0.00146798669,0.0054668045,0.00075305845,0.01842938223,0.03637267591],[1,-0.3821883071233574,-1.65,0.00037161105999999997,0.00163076843,0.03567940363,0.00085173832,0.0014838273299999998,0.00548542855,0.0007754467800000001,0.01896286739,0.03622424757],[2,-0.03981921890587977,-1.570996274867006,0.00037570212,0.0015767741,0.03560975141,0.00082633358,0.0014961448699999998,0.00547280799,0.0007742001900000001,0.01842707213,0.03636696112],[2,0.3345436483631225,-1.5547898684394006,0.00039490049,0.00153002837,0.03518495302,0.00081095413,0.0015101255099999999,0.005635767339999999,0.00078564736,0.01824120052,0.03583180795],[2,0.4029970708724453,-1.3042635355615648,0.00038996307,0.00152067852,0.03496666227,0.000794788,0.0015162317999999999,0.005694790440000001,0.00077202896,0.01838631841,0.036073275759999995],[2,0.10622814834634467,-0.6984674738449722,0.00036853493000000003,0.00152594823,0.03482227851,0.00079663207,0.0014914233900000001,0.00541633104,0.0007485621300000001,0.01806890896,0.03552063925],[2,0.513794014900426,-0.5464681038867171,0.00037869886,0.00147759193,0.0340956991,0.00076638914,0.001500506,0.00553651941,0.00075186556,0.01773184992,0.03495134649],[2,0.5491761165354135,0.10385455502750326,0.00037295613,0.0014496173000000002,0.03384968342,0.00073032448,0.00147715553,0.0054847038800000004,0.0007287940299999999,0.01744823664,0.03473295894],[2,-1.1176241733350487,1.1996984468041694,0.00030301497,0.0015995450799999999,0.03390469806,0.0007579963100000001,0.00132289563,0.00495149248,0.00065925505,0.017576501209999998,0.034422226560000005],[2,-0.4185768496844179,0.35952748376690635,0.00033257195000000004,0.00155847971,0.03404072139,0.00077384776,0.0013918244799999999,0.00507169617,0.00070464289,0.01773860786,0.03511714181],[2,0.04477533654068714,-0.0720951419455206,0.00035843989,0.00151614986,0.0347124485,0.00078309352,0.0014587240100000002,0.0053560948600000005,0.00072597203,0.017828197,0.0350235957],[2,0.341485312462709,-0.23342134017077754,0.00037110688,0.0014503244600000001,0.03437461806,0.00076215006,0.0014707112,0.00553687327,0.00073235839,0.01780202119,0.035061695],[2,0.49119245638732184,-0.08637004525000173,0.00037336421,0.00145345266,0.03418926018,0.00075482548,0.00148336019,0.0055300517900000006,0.0007294847100000001,0.01738993911,0.03516549139],[2,0.522764245652609,0.44476937039701536,0.00036118525999999997,0.00143022513,0.03352963043,0.0007323335,0.0014542687500000001,0.0055026628,0.00071176092,0.01720805056,0.0341938736],[2,0.3301534437082084,1.2980251203124147,0.00034271541000000004,0.0014255410299999999,0.03337319445,0.00070781941,0.0014034967200000001,0.0052793784,0.0006896161200000001,0.01712128434,0.03383346943],[2,-1.2073948717885146,1.519921720890173,0.0002969909,0.0015857113,0.03454057826,0.00075732999,0.00129263696,0.00484067571,0.00064346414,0.01746490672,0.0344557025],[2,-0.5012708360097899,0.6648221038450658,0.00033078026,0.0015329697000000002,0.03434561371,0.00076962851,0.00138370131,0.0051413330000000005,0.00068725544,0.01742676096,0.03464012655],[2,0.36891291828890727,-0.013889102874417686,0.00036259615,0.00145858867,0.0345782611,0.00075601673,0.0014445545600000002,0.00541625915,0.00072265933,0.01768271972,0.03477713776],[2,0.5078941985961507,0.09666465631415763,0.00037093353000000004,0.0014356356200000001,0.03385668937,0.00074300228,0.0014770012399999998,0.00556162358,0.00072476609,0.017393207690000002,0.03492034699],[2,0.4792937877985355,0.5044829842598395,0.00035913103000000004,0.00142741606,0.03373034248,0.00072695445,0.0014408961000000001,0.00547363052,0.00070670533,0.01743524479,0.03445366448],[2,0.241962517066851,1.3662799730630155,0.00033893102,0.0014297991400000001,0.03320277985,0.00071014991,0.0013998358799999998,0.00527627356,0.0006818474300000001,0.01713063388,0.0341307954],[2,-1.25,1.65,0.0002903689,0.00160471215,0.03398611215,0.00075812709,0.00129061416,0.00481308381,0.0006422581500000001,0.01739590372,0.03454069398],[2,-0.6307308159103818,0.7156174895989893,0.00033065901000000003,0.00156274882,0.03453489644,0.00075831842,0.0013595900699999999,0.00509211663,0.00068948679,0.01786729599,0.03479782799],[2,-0.11876427260385666,0.13137042326579249,0.00035344159,0.00152548869,0.034592150030000005,0.00077087834,0.00143171082,0.00526773112,0.00072680626,0.01792571297,0.03518349894],[2,0.2832150575185687,-0.09830170089712997,0.00036550981000000004,0.0014852654200000002,0.03417032175,0.00076375424,0.00147035516,0.005509809060000001,0.0007271299000000001,0.017725303459999998,0.03453732013],[2,0.43992807557448066,-0.08695622710110149,0.00036489017,0.00145966429,0.03427807971,0.0007537779,0.00147466933,0.00547875139,0.0007304567300000001,0.01781119677,0.03481884064],[2,0.3882323642954802,0.3957117198422507,0.00035616174,0.00145933568,0.03374901886,0.00074462236,0.00143848901,0.0053545477,0.00070404227,0.01738125703,0.03415426454],[2,0.1557771286594716,1.1190380215461904,0.00034013934000000004,0.0014463257099999998,0.0334856139,0.0007296717,0.00141775924,0.00525739512,0.00068378169,0.017338963750000002,0.03460473991],[2,-0.8154545867036572,0.4065096930785533,0.00032297497,0.0016419345399999999,0.03477821388,0.00078968445,0.00139113222,0.00505434831,0.00068369468,0.01800613045,0.03534250615],[2,-0.22457324442847867,-0.21629474227324766,0.00035661552,0.0015521585900000001,0.0346371512,0.0007862472399999999,0.0014193399100000002,0.00526742585,0.0007278498899999999,0.01800752895,0.03505757704],[2,0.08709515258593503,-0.5340532925045016,0.00036855133,0.00152896212,0.03498080377,0.0007948527699999999,0.00145460527,0.0053970580599999995,0.0007365400599999999,0.017935155890000002,0.035422146950000004],[2,0.2022025692137407,-0.4882361623401987,0.00036978578,0.0015141093699999999,0.03412619103,0.00078048875,0.00148246521,0.0054937777899999995,0.0007477707899999999,0.01821211801,0.035530254580000004],[2,0.25202598259506187,-0.21811636201777423,0.00036708696,0.00150305355,0.033709357440000004,0.00076335181,0.0014517644099999998,0.0053915672800000005,0.00072936482,0.017825536580000002,0.03504997467],[2,-0.46974291991134054,-0.8882352458016418,0.00035569846,0.0016004850100000002,0.03538814703,0.00082507018,0.0014537824,0.00526580457,0.0007437292199999999,0.01830185182,0.035364721349999996],[2,-0.1614844272058835,-1.2473580248303064,0.00036962493999999997,0.00154147915,0.035030803279999995,0.0008138020999999999,0.00148794586,0.00544655381,0.0007582720799999999,0.01853319908,0.03620451078],[2,0.04212108862917356,-1.2966737854916628,0.00037786681000000005,0.0015699421999999998,0.03533581547,0.0008125983900000001,0.00148336631,0.0055554431699999995,0.00076551154,0.01847011713,0.03629771608],[3,-0.27390743272273776,0.8386916751925552,0.0003351932,0.00148278316,0.03369595887,0.00074476066,0.00139018553,0.00519855404,0.0006852473,0.01716004501,0.034130001],[3,-0.09435372867421477,1.224828370811243,0.00033147535,0.00147302619,0.0329780128,0.0007270238699999999,0.0013634966200000002,0.00518677892,0.0006754589399999999,0.01704955408,0.03368490492],[3,0.17067414315362003,1.65,0.00033574584,0.00140818296,0.03351268992,0.00070789159,0.00139149765,0.00524282208,0.00066772626,0.01710430488,0.03371944991],[3,-0.28393104683209247,-0.1501431601389247,0.00034924163,0.00155933882,0.03478425962,0.00079012159,0.0014250026700000002,0.00532999751,0.00071881317,0.017908733189999998,0.03550299895],[3,-0.4935155089405271,0.07702959353395311,0.00033558734,0.0015655094899999999,0.03468753757,0.00078168444,0.00137413166,0.00516239105,0.0007071592,0.01786793679,0.03481335102],[3,-0.3241061873223092,0.37916523307360916,0.00034158254999999997,0.00153773568,0.03424922864,0.0007553651000000001,0.00139633427,0.005282280780000001,0.00069470504,0.01772875993,0.03468911503],[3,-0.20323352926756102,0.8330727886352849,0.00033610893,0.0014979292599999999,0.03375342101,0.00074632683,0.0013932876299999999,0.00517115439,0.00068707981,0.01739208065,0.03440378734],[3,0.15398015286336272,1.1762405788991184,0.00033816703,0.00144704203,0.03360168499,0.0007189242899999999,0.0013933893799999999,0.00520785804,0.00068032974,0.01724997629,0.03401428187],[3,-0.18258489158943741,-0.6704254069567941,0.00036139469,0.00157685365,0.03546397436,0.00080948513,0.00147172191,0.0054060171099999995,0.00074582422,0.018294329789999998,0.035693172679999996],[3,-0.36500726998742383,-0.4987288117683889,0.00034835965,0.00157191943,0.03535642143,0.00079175004,0.0014437251400000002,0.00531141302,0.0007248593,0.01830763704,0.035655549610000004],[3,-0.47634099874624447,-0.08406098382811644,0.00033832842,0.00160369449,0.03491678318,0.00080552071,0.0014214268899999999,0.0051742829199999995,0.00071517546,0.017952245040000002,0.03534360934],[3,-0.45266162890885003,0.22361669338043966,0.00033780158999999996,0.00155327928,0.03426843249,0.0007780135000000001,0.0013895828299999998,0.00516906126,0.0007116716200000001,0.01781778101,0.03509418226],[3,-0.1988090232619556,0.38942624626989997,0.00034160886,0.00151887979,0.033966649530000004,0.00075871733,0.00141512818,0.0052248532700000004,0.00070628683,0.01754408963,0.03484849517],[3,0.17348740690864242,0.9009129111783779,0.00034636784,0.0014484756800000002,0.033835849370000004,0.00073603073,0.00143452742,0.005267881140000001,0.00069499015,0.01698958674,0.03385135233],[3,0.6139356706067391,-1.0507289179841461,0.00039225171,0.00149673206,0.03445128487,0.0007956291,0.00150666036,0.00576835162,0.00077186063,0.01827006719,0.03519629327],[3,0.1519256505320447,-0.8812579921908827,0.00037342454,0.00152016716,0.03527651197,0.00078683287,0.0014972902,0.00547722521,0.00075007303,0.01826077958,0.035600528640000004],[3,-0.21152896523120962,-0.6162400204732408,0.0003581938,0.00159507025,0.03498249996,0.00080829339,0.00145432073,0.0053743396799999996,0.0007328015100000001,0.01813184079,0.03534421938],[3,-0.49425562146529867,-0.3645071349615627,0.00034014095,0.00159452622,0.03521367755,0.0007971855499999999,0.0014317997299999998,0.00523464696,0.00072105768,0.01808153552,0.03579157074],[3,-0.48480123708410583,-0.19887732955771042,0.00033903015000000004,0.0015803044899999998,0.03512217102,0.00080724386,0.00142305779,0.00508045624,0.00071566421,0.01819245358,0.03501451378],[3,-0.45949970375082816,0.08295580717738779,0.00033818545999999997,0.00155194966,0.03423577347,0.0007806108,0.0014052068900000001,0.00523024544,0.0007123602,0.01776373861,0.03502761708],[3,-0.18006755505481423,0.3977434316098834,0.00034088486,0.00152536243,0.0344671693,0.0007620429500000001,0.0014028094499999998,0.005217498510000001,0.00070623823,0.017632009140000002,0.03484693564],[3,1.2294134360531717,-0.9618983646103583,0.00041286390999999996,0.0014016461799999998,0.0342562313,0.0007543375,0.0015531704099999999,0.00588443866,0.00076630904,0.01787180388,0.03480166705],[3,0.5815678732459851,-0.8715007899654134,0.00039051280000000003,0.0014620925800000002,0.03498173238,0.00077412628,0.00153609295,0.00565020842,0.00076556635,0.01803608704,0.03535198963],[3,0.08627037263985031,-0.6595379294151388,0.00036907997,0.0015122850400000002,0.034643439580000004,0.00079012274,0.0014562486,0.0053528016,0.00072989813,0.01790310641,0.035544378120000004],[3,-0.2451194429691465,-0.48713272425193205,0.00035423398,0.00156191997,0.03468129166,0.00079994115,0.0014380860400000002,0.005220588000000001,0.0007250990999999999,0.01810359274,0.03548628404],[3,-0.37488730144805205,-0.2657174585890816,0.0003495317,0.00157921539,0.03540231,0.00079203094,0.0014221652900000001,0.0052413051099999995,0.00071642863,0.01812627439,0.03540740345],[3,-0.4650882599867814,-0.015185587142422312,0.00034385099000000004,0.0015598455,0.03479608503,0.00080008566,0.00142140884,0.005224547459999999,0.00071564879,0.01817791156,0.03597603637],[3,-0.4378521485758382,0.17826721269254076,0.00034202639,0.00154719605,0.03443034689,0.00078287173,0.00138511988,0.0051122294,0.00070581644,0.01781407523,0.03555646318],[3,1.1461372129469658,-0.5141819381405981,0.00039943426,0.00140218126,0.03438087387,0.00075745416,0.001517827,0.0058083116,0.0007642118500000001,0.01766394737,0.035276512759999996],[3,0.5448383250039597,-0.3163892659557354,0.00037507743000000004,0.00144810182,0.0347222903,0.00076258389,0.0015149410799999998,0.0055349702,0.00074377713,0.017731876179999998,0.03520192726],[3,0.1166717368395933,-0.11746022398850164,0.00035790075999999997,0.00150111754,0.03446169315,0.00076815625,0.0014528604700000001,0.00532980306,0.00072676882,0.01757706872,0.03480542766],[3,-0.2578578460144152,-0.02582625676622709,0.00034815822000000004,0.00154482244,0.03476311145,0.00078664134,0.00143682511,0.0053479424799999994,0.00071742998,0.0177860608,0.0353406608],[3,-0.33178949363941956,0.27476542095935574,0.00034173760999999995,0.00155369221,0.03473525843,0.00077377977,0.00142312956,0.00521560121,0.00071052019,0.01801360031,0.03469955148],[3,0.6429383404709376,0.3271168857898406,0.00037025688,0.00141185689,0.0340899192,0.0007417391800000001,0.0014751975,0.005517766039999999,0.00072092547,0.01754348401,0.03494074866],[4,0.12203646199314905,-1.450157955403775,0.00038436499,0.0015379118699999999,0.035203229089999996,0.0008264545099999999,0.00152154136,0.00557751534,0.00076971928,0.01822750763,0.03597164292],[4,-0.10689994622851139,-1.0762287939179682,0.00036678704,0.0015743632900000002,0.03526439907,0.00080425757,0.00148592942,0.0054830105200000005,0.00075483321,0.01849814059,0.03583237221],[4,-0.18388238788277533,-0.8600734556479714,0.00036129948,0.0015603592699999999,0.035111124949999996,0.0008017038199999999,0.0014626255799999998,0.00532977019,0.00074278169,0.01832274488,0.03525181821],[4,0.509101185311452,-0.579616166900044,0.00038432829,0.00147027403,0.03502188339,0.0007696347300000001,0.00148755225,0.00559937727,0.00074995317,0.01819162278,0.03516548779],[4,0.1606210518301031,-0.5332579635993983,0.00036375937,0.0015096612500000001,0.03466265053,0.0007803497500000001,0.00144893833,0.00548199167,0.0007356412399999999,0.01822354475,0.035270537590000005],[4,-0.01736871445553704,-0.5369306542044561,0.00036465761999999996,0.0015396222500000001,0.034957321060000004,0.0007844124600000001,0.00145775563,0.00542023827,0.000739292,0.01815178497,0.035927423119999996],[4,0.05560784759513438,-0.22558521609502924,0.00036164929,0.00152007632,0.03424114318,0.00077442826,0.00147562212,0.00531155433,0.00073099531,0.01779413543,0.035555029450000004],[4,0.27856792855907925,0.24269311722665432,0.00036021681,0.00147682905,0.03421047592,0.00074760953,0.00143729289,0.00547136196,0.00071491369,0.01759148458,0.03500434203],[4,0.9101585726387912,0.8228261925228116,0.00036987939999999996,0.0013728821,0.03320337325,0.0007027784,0.0014749009499999998,0.005581220049999999,0.00070306877,0.017099846709999998,0.03406742485],[4,0.2984803708759485,0.3497970529481995,0.00035689106999999996,0.0014473123399999998,0.03365520698,0.0007525438900000001,0.0014286942799999998,0.00535085413,0.0007214372500000001,0.017746751419999998,0.03496405418],[4,0.13426708681326407,-0.04050884499086888,0.00035770034,0.00150122639,0.03389161889,0.0007646209700000001,0.00145486934,0.0054279516100000005,0.00072289099,0.01772238537,0.03486489416],[4,-0.07910003918685929,-0.16397391591978477,0.00035555867,0.0015188865300000002,0.03448067538,0.00077551755,0.00142665989,0.005188349880000001,0.00072304657,0.018031580670000002,0.03507311326],[4,0.4183059800787769,0.31989333804059406,0.00036245196000000003,0.0014488931199999999,0.033832048590000004,0.00074249576,0.00144607319,0.0054755719,0.00071136692,0.01730381327,0.0345630748],[4,0.9265728722529025,0.7224925712537178,0.00037310530000000003,0.00134880372,0.03329577394,0.00070896937,0.00146944764,0.005539625110000001,0.0007161034500000001,0.01682108752,0.03448872076],[4,0.5473035253097726,1.4342457334813241,0.00034827747,0.00138408515,0.03295647134,0.00070780594,0.00141078348,0.005373444670000001,0.00068975204,0.01699906897,0.03431986745],[4,0.06962431630411235,0.6876078967880596,0.00034647127,0.00145859114,0.033801242440000004,0.00073465819,0.0014123836500000001,0.00526835268,0.00070010739,0.01736777434,0.03384448582],[4,-0.07268502300669433,0.4138259023542917,0.00034533360999999997,0.00150360904,0.033924186,0.00075244483,0.0014268814499999998,0.00528451527,0.0006958400300000001,0.01769970701,0.034540571980000004],[4,-0.16774953879343438,0.3338781661052875,0.00034004187999999997,0.00151932026,0.0339248702,0.00077933822,0.00140595986,0.0052103103799999995,0.0007125021300000001,0.01771066345,0.03475335431],[4,0.11012212900622238,-0.07465458922483305,0.00035874841,0.00147790653,0.03416526775,0.00076084229,0.0014694965700000001,0.005331987769999999,0.00071936197,0.01779396499,0.03509947578],[4,0.9876165586741168,0.37205202062150544,0.00037928072999999997,0.00138185435,0.03343442703,0.00071013163,0.0014683941,0.005628742650000001,0.0007349641,0.01730720944,0.034272911659999995],[4,0.10573450743629159,1.65,0.00032912642999999997,0.0014149318199999999,0.03241695392,0.0006952570299999999,0.00136797332,0.00516355227,0.0006623246,0.01706597028,0.033245003440000004],[4,-0.27935917257879933,1.1150762762259894,0.00032505495,0.0014909209,0.03425574686,0.00073263208,0.00137703927,0.00506716998,0.00068507613,0.01728218144,0.03407157101],[4,-0.3999181925386935,0.5602348591561804,0.0003346582,0.0015143838300000002,0.03412293382,0.00076197642,0.0013974788399999999,0.005122525970000001,0.0006919084400000001,0.01784236279,0.03512329073],[4,-0.3336081967461667,0.16070003393781868,0.00034012058,0.00154568988,0.03503928985,0.00077063603,0.00141066261,0.0051315007199999995,0.00071139822,0.01767120292,0.03562354349],[4,-0.18553543235756279,-0.2283698785364042,0.00035459284,0.00156479523,0.03511713163,0.00078885188,0.0014469981000000002,0.0053641594,0.0007225654400000001,0.01783596535,0.0352878604],[4,0.9831689809148008,0.052884535522899144,0.00038000332,0.0014212440000000001,0.03341141501,0.0007290870400000001,0.001517916,0.00565306014,0.00073241842,0.01744996516,0.03438228454],[4,-0.6769786037360903,0.9788390078354712,0.00031980276,0.0015610342599999998,0.03461523614,0.00076443527,0.00135197207,0.00499504985,0.00068131242,0.01777551623,0.03438642243],[4,-0.6817491618382403,0.17053563753997597,0.00033506283999999996,0.00160309708,0.0348563261,0.0007955126899999999,0.0014162005299999999,0.005136651599999999,0.0007124087699999999,0.0177910807,0.0354506293],[4,-0.7002758514326382,-0.4085888473314427,0.00034280760000000003,0.00162767789,0.035303915410000004,0.0008177725499999999,0.0014177770300000002,0.005214505029999999,0.0007249875499999999,0.01836846292,0.03608295483],[4,-0.496734882788471,-0.5102158931030184,0.00034841662,0.0015775241400000002,0.034923493369999996,0.00080149664,0.0014346171499999998,0.00522146953,0.00073400464,0.01829793497,0.03552326458],[4,0.08092854258710644,-0.8046190748399445,0.00037353073,0.0015387583499999998,0.03478244362,0.00079662544,0.00146426331,0.00550134459,0.00074927918,0.01810190446,0.03498890121],[4,-1.25,-0.44370753179547573,0.00032798018,0.0017128168499999999,0.03501915233,0.0008459818099999999,0.00138284517,0.00496122968,0.00070700807,0.01833330506,0.035811159620000005],[4,-1.1999208789898148,-0.9199032796972331,0.00033163220999999997,0.00173209705,0.03564610483,0.0008719054399999999,0.00143014383,0.0051303530500000005,0.00073321468,0.01875621363,0.035696671900000004],[4,-0.7465386824999496,-1.3866510145208772,0.00035264697,0.0016570190200000002,0.03595785656,0.0008491128,0.00144728817,0.0052758234999999995,0.00076450587,0.01892540527,0.03634149405],[5,-0.8034525267197833,0.34249760275548596,0.00032614678,0.00161175193,0.03543756106,0.00078534365,0.00136521356,0.00509728666,0.00068889771,0.0179247233,0.03535998177],[5,-0.08661868258141477,0.5917573870827126,0.00033914199,0.0015102251999999999,0.03410172915,0.0007536344,0.00142838253,0.005249621960000001,0.0006961568,0.01779236717,0.03450909081],[5,0.6052598988071658,0.8245520229861728,0.00035722141999999996,0.0013868473,0.03425537921,0.00071703447,0.00143807523,0.00539365031,0.0007032049799999999,0.01738041869,0.034607508290000005],[5,-0.33293460459871743,0.5179875733451446,0.00033684855,0.00151412789,0.03455720421,0.00077719207,0.0014201304300000002,0.005259907550000001,0.0006959214399999999,0.01773312678,0.03533668939],[5,0.635035665465417,0.6964617249213552,0.00036161026,0.00141297316,0.03381307088,0.00072197704,0.00145361689,0.0054804118099999995,0.00071231412,0.01718419502,0.0346817566],[5,0.9492966883130485,0.6077305797382949,0.00037286957,0.00137010428,0.03340800836,0.00071618243,0.00147641155,0.00561340601,0.00071492889,0.01708605154,0.03396307646],[5,-1.25,0.19998784396820507,0.00031718612,0.00169825615,0.03489411305,0.0008150946700000001,0.00135014366,0.00499996876,0.00069046101,0.01830866358,0.035565141210000005],[5,-0.5399987769339165,0.3159418857977846,0.00033446363,0.00156989325,0.03496267792,0.00077489864,0.00137475935,0.00514142035,0.00069617441,0.017834452089999998,0.034806950169999996],[5,-0.011979329643848548,0.48987600965919725,0.00034454744000000004,0.0014921659,0.03426981324,0.0007654477,0.0014266320699999999,0.00529698094,0.0007230444399999999,0.01758281566,0.03498704209],[5,0.5020959153082717,0.3585813808978107,0.00036524024000000004,0.0014455902000000001,0.03404004679,0.00074234437,0.0014652775300000001,0.00551001113,0.00071597285,0.017439892040000002,0.035090797039999996],[5,0.7211432131609623,0.47904725537154624,0.00036802663999999997,0.0014090601299999999,0.03384835933,0.00072521578,0.00147038633,0.005542899140000001,0.00071542768,0.01721847048,0.03440160741],[5,0.765894821580147,0.31776906361377116,0.00037527984,0.00138407727,0.03344738805,0.0007261473699999999,0.00148186722,0.00552498632,0.00072177254,0.01734872439,0.03492684471],[5,0.6085554537998918,0.25621539941679267,0.00037233115,0.00141877266,0.03383773776,0.00073959879,0.0014654171099999999,0.00552670699,0.0007221923399999999,0.017495360579999997,0.03479395396],[5,-0.7982014094797025,0.07404223162081881,0.00032345391,0.00160965829,0.03517015917,0.00080380719,0.00137274709,0.00513301924,0.00070298308,0.0178801956,0.034901064929999996],[5,-0.21022214449955712,0.2932095215066715,0.00034641736,0.00153351223,0.03469106781,0.00077590611,0.00143145872,0.00527686831,0.0007118184700000001,0.017667419820000002,0.03555515612],[5,0.1385592216393319,0.19822332465214598,0.00035709675000000004,0.0014858501700000001,0.03455030691,0.0007622162000000001,0.00143852264,0.00545296891,0.00071967812,0.0175516829,0.03473059132],[5,0.37951561630544406,0.2808935877654719,0.00036213974,0.00147228553,0.0339411753,0.00074589263,0.00147642116,0.00545255224,0.00071997961,0.01765226021,0.03485894749],[5,0.4550517912538933,0.11993797584270356,0.00036737881,0.0014637725400000001,0.03412443818,0.0007468192099999999,0.00146699795,0.00549874923,0.00072788933,0.01757642897,0.03470962392],[5,0.4157063832067984,-0.020602731169128342,0.00036696027,0.00145534157,0.03390262714,0.00074779231,0.00145792128,0.005455636230000001,0.0007155987599999999,0.01745079119,0.03516910347],[5,0.14179040146757427,-0.39702365093371345,0.0003646842,0.00149752441,0.0349980643,0.00077578711,0.00148864842,0.00545375599,0.0007437899000000001,0.01817506354,0.03534061025],[5,0.10355402502169964,0.11040691709032895,0.0003522679,0.0014819728400000001,0.033804234759999996,0.0007558751599999999,0.0014178542,0.00527748209,0.00071979478,0.01746098753,0.03458177105],[5,0.304310743068427,0.009312696772424713,0.00035969715,0.00144958556,0.03451505256,0.0007551598199999999,0.00145808693,0.005395886399999999,0.0007228610300000001,0.01729898467,0.03467606886],[5,0.39302618136830947,0.056936178510002086,0.00036786132,0.00147043488,0.03354073545,0.0007458292699999999,0.0014590909,0.00543714754,0.00072232237,0.01774647044,0.03507494648],[5,0.24010506310889101,-0.35830483437294086,0.00037000278,0.0015048784600000002,0.034519549610000005,0.00077663552,0.0014790508499999998,0.005410117690000001,0.0007453886899999999,0.01787050563,0.03484518786],[5,-0.05917513136771241,-0.6182821246502889,0.00035591722,0.0015330026699999998,0.0341635395,0.00080004023,0.0014504322999999999,0.00533524273,0.00074595062,0.01807791752,0.03549574824],[5,-0.5267804832859587,-0.8784156331905043,0.00035831887,0.00163774915,0.0353674474,0.00082828834,0.00146216963,0.00535488937,0.00074149468,0.01864038619,0.03587454893],[5,0.3070580805764576,0.006038645734747598,0.00036602722999999995,0.0014727769299999998,0.03442772457,0.00076135779,0.00146598477,0.00544574983,0.0007280492199999999,0.01775009821,0.03483770144],[5,0.22475112644841694,-0.1991901004975666,0.00037018866999999995,0.0014920607199999999,0.03462837228,0.0007580075,0.00145555157,0.00545366297,0.00073336945,0.017619119199999998,0.03523381474],[5,0.08724047051080272,-0.542709797745232,0.00037007553,0.0015251276399999999,0.03457948526,0.0007992045,0.00148510958,0.00548054536,0.00073745415,0.01815983689,0.03517208149],[5,-0.24059995826099353,-0.8451320620357348,0.00035695758,0.001594691,0.03550607652,0.0008092064000000001,0.00146309212,0.00540024347,0.00073662011,0.01815284089,0.03551447423],[5,-0.8160068610381936,-1.3092589861658472,0.00034986424000000004,0.0016830826600000002,0.03575920831,0.00084369427,0.00144990168,0.0052215879399999995,0.0007451523699999999,0.01827666508,0.03574741044],[5,0.031847076600170145,-0.6468271322594998,0.00036920802,0.00152796967,0.03510944609,0.00079915586,0.0014636155500000001,0.00545288978,0.00074401359,0.01807000014,0.03521412084],[5,-0.42455329224817273,-0.8526798504968062,0.00035438384000000006,0.00160237093,0.03526374979,0.00081784418,0.0014596188900000001,0.00531449919,0.0007447279499999999,0.01834795663,0.03560560838],[5,-0.8792313093565486,-1.65,0.00035644849,0.00168039453,0.03621526528,0.00085722328,0.00145099262,0.0052549493599999995,0.00075161639,0.01893297682,0.0360935149],[6,0.9304334733803116,0.6951664170206966,0.00036665768,0.0013450257,0.03312944801,0.00069609292,0.0014382985000000001,0.00545146509,0.00070839129,0.0168443577,0.03361264389],[6,0.9840735663827309,0.8142438554991324,0.00036844528000000003,0.0013559855200000002,0.03305258518,0.00069773647,0.00145595231,0.00553245278,0.00069741853,0.0170312634,0.03415736125],[6,0.8314504591939058,0.7534487610007445,0.00037512337,0.0013763809599999998,0.03284629667,0.0007232709199999999,0.00144490304,0.005500227359999999,0.00071231364,0.017069858950000003,0.03402475968],[6,0.33998042283313057,-0.0462361119613112,0.00036905596,0.0014551571099999999,0.03420433525,0.0007598079400000001,0.00145866164,0.00545348634,0.00073143748,0.017602218739999998,0.03464311114],[6,0.47714315941395,0.2235687649745277,0.00036393545999999997,0.00142380544,0.03382287515,0.0007407287,0.0014762617899999999,0.005390766700000001,0.00070933051,0.017260152339999998,0.0341644436],[6,0.4598664576254584,0.23907805421731262,0.00036825136,0.00144866258,0.03430790606,0.00074992612,0.00147570168,0.00547617232,0.0007176995099999999,0.01769123718,0.035072282600000004],[6,0.33087752294113265,0.043372109378178376,0.00036294421,0.00147351381,0.03383946049,0.0007557528600000001,0.00146762622,0.00538610256,0.00073564928,0.01768567426,0.03485531384],[6,0.06768960670902416,-0.18764986762451266,0.00036090144,0.0014755549300000002,0.03458593105,0.00077880539,0.0014651303600000001,0.005400728299999999,0.00072422452,0.01779576689,0.03486106299],[6,0.20174330829151074,-0.11441502617697052,0.00036497940999999996,0.0014789002400000001,0.03427583908,0.00075717801,0.00146372907,0.00540727199,0.00072721713,0.01751560373,0.03522503866],[6,-0.013394924604402001,-0.27883996820564017,0.00035471555,0.00152996955,0.03469905534,0.0007889231100000001,0.0014692824800000002,0.0053835998399999994,0.00073183842,0.01789860045,0.0352381158],[6,-0.33802947693494645,-0.6199903838402374,0.00035323995,0.00156180461,0.03496625146,0.00079845882,0.0014382558500000001,0.005285239630000001,0.00072435717,0.01818718673,0.03538414265],[6,-0.9773108746543202,-1.152377068429972,0.00034149308,0.00167018566,0.03580889457,0.0008380506999999999,0.00143694825,0.00518589495,0.00075123488,0.01830743831,0.03572847105],[6,-0.37846528632366516,-0.33592706046163706,0.00034558068999999996,0.0015641244100000002,0.03486650963,0.00079353855,0.0014281364099999999,0.00521795209,0.0007062821800000001,0.01796779476,0.03530147343],[6,-0.029198711202728343,-0.11780971381328824,0.00035483671,0.0015277511,0.03466205059,0.00078934872,0.0014518368300000001,0.00534629327,0.00073065991,0.018020592920000002,0.03551604019],[6,0.149300076014841,-0.028486065376040128,0.00036525107,0.0014968158600000001,0.03395121022,0.00076432995,0.00144837267,0.00537017023,0.0007273405900000001,0.01783769139,0.03510544759],[6,0.10416722813146359,-0.0750249703751601,0.00036353841,0.00149045475,0.03475086891,0.0007658489,0.00145248919,0.005376069559999999,0.00073365077,0.01769830071,0.035668192269999996],[6,-0.18110444393876513,-0.467920852118934,0.00036051931,0.0015774526899999999,0.035461683,0.0007975530999999999,0.00144113079,0.00539692231,0.0007323469400000001,0.01807212877,0.0354729871],[6,-0.5207080332094152,-0.8487619070414311,0.00035700396,0.0016195885300000002,0.03561978522,0.00081957348,0.00142074901,0.00520669971,0.00073547798,0.01844214143,0.03579711705],[6,-1.2167908408836106,-1.4968598755109315,0.00034061518,0.00174426643,0.03618954514,0.0008661284800000001,0.00139772158,0.00511620984,0.00074096199,0.018857015589999998,0.03684949841],[6,-0.35229066482033583,0.16268809211933158,0.00033962478999999995,0.0015427080400000001,0.0339756239,0.00077707383,0.0014066572499999998,0.00519272471,0.0007121541700000001,0.01785243527,0.03502995921],[6,-0.03732778504806811,0.32563518621661613,0.00035074977,0.00152682779,0.034180436620000004,0.0007559463,0.00144004451,0.00535530577,0.0007120696299999999,0.01782694629,0.0351537114],[6,0.10590774526837551,0.31919731199027374,0.00035251927000000004,0.00146706955,0.03430847174,0.0007612986200000001,0.00144480207,0.005337796580000001,0.0007094978300000001,0.017716935229999998,0.03497766675],[6,0.06599625518817896,0.06212614026552147,0.00035454274000000003,0.00152813711,0.03450868878,0.0007585969200000001,0.00144610968,0.0054221615599999995,0.00072780437,0.01774072176,0.03504390581],[6,-0.19199219318391206,-0.27155250171615786,0.00035795237,0.0015591272,0.03474597052,0.0007949609100000001,0.00143960755,0.00531279998,0.00072572705,0.01793432718,0.03523390971],[6,-0.6355439502747849,-0.7961169511247581,0.00034912329,0.0016389487699999998,0.03558860453,0.00082743896,0.00143931501,0.00523847203,0.00074210261,0.0186163817,0.03573453976],[6,-1.25,-1.4679390328438455,0.00034293972,0.00175822367,0.03571903084,0.0008745806,0.00141431622,0.00510407065,0.00074853921,0.01908620324,0.03646116874],[6,0.1267451759663838,0.8890552742668104,0.00034451836999999997,0.0014640811500000002,0.033935878700000005,0.0007339298,0.00142241322,0.0052650623200000005,0.00069454847,0.01742987997,0.034707579690000004],[6,0.2805345449118702,0.8319346572546992,0.00035093457,0.00142950097,0.03356974326,0.00072731714,0.0014335215,0.00533432791,0.00069142286,0.017161523249999998,0.03439821125],[6,0.13809967849026517,0.5151587006141276,0.00035642528,0.0014787114400000002,0.03386059545,0.00074760693,0.0014091793599999998,0.005331458650000001,0.00070347773,0.01757165723,0.035415838559999996],[6,-0.023318255724263118,0.054007407756159406,0.00035340442,0.00152661022,0.03468186877,0.0007691144499999999,0.00145061612,0.00535288329,0.00072266856,0.01785445606,0.03519104408],[6,-0.5107622828599303,-0.5220615482502734,0.00034601218,0.0015973131500000002,0.03536257599,0.00081532299,0.00144495516,0.00517566141,0.00072202054,0.01821461929,0.03547991437],[6,0.5487501179223399,1.65,0.00034440542999999996,0.00139926903,0.03304778657,0.00069224657,0.0013806870399999999,0.005331513909999999,0.00067552066,0.01668590094,0.03378037356],[6,0.40853370469310013,1.3294302945852066,0.00034936580000000003,0.00143215749,0.03381355208,0.00071962267,0.00140153126,0.0053436528,0.0006866133600000001,0.01692241241,0.033979338229999996],[6,0.2008213439368345,0.7480060468642894,0.00035187571,0.0014477189200000002,0.03328213867,0.00074401853,0.00144621141,0.00528351202,0.0007028812399999999,0.01730184964,0.03443438231]];
+  const vec=[[0.6351884742968134,-0.4293726525676307,-0.0589064972936443,-0.17073628820903716,0.34879335776108017,0.41249998778215563,0.2918407284219156,-0.049639377321566015,-0.010283332508617331],[0.22358556279546343,0.4811733853675509,0.24838976760079676,0.5757453461867255,0.16465492717207508,0.06369435017195259,0.3840112109750913,0.3262819877699105,0.20052114111835762]];
+  const groups=[...new Set(rows.map(a=&gt;a[0]))].map(w=&gt;rows.filter(a=&gt;a[0]===w));
+  const mean=a=&gt;a.reduce((s,v)=&gt;s+v,0)/a.length;
+  const dot=(a,b)=&gt;a.reduce((s,v,i)=&gt;s+v*b[i],0);
+  function calculate(gain){
+    const data=[];
+    for(const g of groups){
+      const matrix=g.map(row=&gt;row.slice(1).map((x,i)=&gt;i&lt;2?x:Math.log(x*((i-2)%3===1?gain:1))));
+      const mid=matrix[0].map((_,i)=&gt;mean(matrix.map(r=&gt;r[i])));
+      for(const row of matrix){
+        const z=row.map((q,i)=&gt;q-mid[i]);
+        data.push([z[0],z[1],...vec.map(v=&gt;dot(v,z.slice(2)))]);
+      }
+    }
+    return data;
+  }
+  const base=calculate(1), doubled=calculate(2);
+  const buttons=[...root.querySelectorAll(&#x27;[data-pc]&#x27;)];
+  const gainCtrl=el(&#x27;gain&#x27;);
+  let pc=1,gain=1;
+  function draw(id,col,values){
+    const svg=el(id);
+    const w=svg.clientWidth,h=212;
+    if(!w)return;
+    const left=43,right=w-12,top=24,bottom=h-25;
+    const xs=values.map(row=&gt;row[col]),ys=values.map(row=&gt;row[1+pc]);
+    const mx=mean(xs),my=mean(ys);
+    const x=xs.map(q=&gt;q-mx),y=ys.map(q=&gt;q-my);
+    const corr=dot(x,y)/Math.sqrt(dot(x,x)*dot(y,y));
+    const r=&#x27;r = &#x27;+(corr&gt;=0?&#x27;+&#x27;:&#x27;−&#x27;)+Math.abs(corr).toFixed(3);
+    el(&#x27;r&#x27;+id).textContent=r;
+    svg.setAttribute(&#x27;aria-label&#x27;,&#x27;PC&#x27;+pc+&#x27; 得分与&#x27;+(col===0?&#x27;刻深&#x27;:&#x27;吸收层厚度&#x27;)+&#x27;偏移，&#x27;+r);
+    svg.replaceChildren();
+    function add(tag,attrs,text){
+      const node=document.createElementNS(&#x27;http://www.w3.org/2000/svg&#x27;,tag);
+      for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));
+      if(text)node.textContent=text;
+      svg.append(node);
+    }
+    const X=t=&gt;left+(right-left)*(t+2)/4,Y=t=&gt;top+(bottom-top)*(.30-t)/.60;
+    const label=(x,y,t,a)=&gt;add(&#x27;text&#x27;,{x,y,&#x27;text-anchor&#x27;:a,fill:&#x27;var(--foreground)&#x27;,&#x27;font-size&#x27;:11.5},t);
+    const line=(x1,y1,x2,y2,zero)=&gt;add(&#x27;line&#x27;,{x1,y1,x2,y2,stroke:&#x27;var(--foreground)&#x27;,opacity:zero?.29:.095});
+    label(left,13,&#x27;PC&#x27;+pc+&#x27; 得分&#x27;,&#x27;start&#x27;);
+    for(const k of [-2,-1,0,1,2]){
+      line(X(k),top,X(k),bottom,k===0);
+      label(X(k),bottom+17,String(k),&#x27;middle&#x27;);
+    }
+    for(const t of [-.3,-.2,-.1,0,.1,.2,.3]){
+      line(left,Y(t),right,Y(t),t===0);
+      label(left-7,Y(t)+4,t===0?&#x27;0&#x27;:t.toFixed(1),&#x27;end&#x27;);
+    }
+    for(let i=0;i&lt;xs.length;i++)add(&#x27;circle&#x27;,{cx:X(xs[i]),cy:Y(ys[i]),r:2.7,fill:&#x27;var(--viz-series-&#x27;+(col+1)+&#x27;)&#x27;,opacity:.61});
+  }
+  function render(){
+    const data=gain===2?doubled:base;
+    for(const b of buttons)b.setAttribute(&#x27;aria-pressed&#x27;,String(Number(b.dataset.pc)===pc));
+    gainCtrl.checked=gain===2;
+    el(&#x27;mean&#x27;).textContent=(mean(rows.map(a=&gt;a[4]))*gain).toFixed(6);
+    const diff=Math.max(...data.map((r,i)=&gt;Math.abs(r[pc+1]-base[i][pc+1])));
+    el(&#x27;diff&#x27;).textContent=diff&lt;1e-12?&#x27;0.000000&#x27;:diff.toFixed(6);
+    el(&#x27;score&#x27;).textContent=&#x27;纵轴为 PC&#x27;+pc+&#x27; 得分&#x27;;
+    draw(&#x27;h&#x27;,0,data);
+    draw(&#x27;d&#x27;,1,data);
+  }
+  function restore(raw){
+    const a=raw?.modelContent??raw;
+    pc=a?.pc===2?2:1;gain=a?.gain===2?2:1;
+    render();
+  }
+  function change(){
+    render();
+    window.openai?.setWidgetState?.({modelContent:{pc,gain},privateContent:null})?.catch(()=&gt;{});
+  }
+  buttons.forEach(b=&gt;b.addEventListener(&#x27;click&#x27;,()=&gt;{pc=Number(b.dataset.pc);change()}));
+  gainCtrl.addEventListener(&#x27;change&#x27;,()=&gt;{gain=gainCtrl.checked?2:1;change()});
+  window.addEventListener(&#x27;openai:set_globals&#x27;,e=&gt;{if(e.detail?.globals&amp;&amp;&#x27;widgetState&#x27; in e.detail.globals)restore(e.detail.globals.widgetState)});
+  restore(window.openai?.widgetState);
+  new ResizeObserver(render).observe(root.querySelector(&#x27;.p-pair&#x27;));
+})();
+&lt;/script&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  let positioningReady = window.FloatingUIDOM
+    ? Promise.resolve(window.FloatingUIDOM)
+    : null;
+  const loadScript = (src) =&gt; new Promise((resolve, reject) =&gt; {
+    const script = document.createElement(&quot;script&quot;);
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () =&gt; {
+      script.remove();
+      reject(new Error(&quot;Could not load tooltip positioning&quot;));
+    };
+    document.head.appendChild(script);
+  });
+  const loadPositioning = async () =&gt; {
+    const domUrl = &quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;;
+    const preload = document.createElement(&quot;link&quot;);
+    preload.rel = &quot;preload&quot;;
+    preload.as = &quot;script&quot;;
+    preload.href = domUrl;
+    document.head.appendChild(preload);
+    try {
+      if (window.FloatingUICore == null) {
+        await loadScript(&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;);
+      }
+      await loadScript(domUrl);
+      return window.FloatingUIDOM;
+    } finally {
+      preload.remove();
+    }
+  };
+  const getPositioning = () =&gt; positioningReady ??= loadPositioning().catch((error) =&gt; {
+    positioningReady = null;
+    throw error;
+  });
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  let activeTrigger = null;
+  let tooltip = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const closeTooltip = () =&gt; {
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+  };
+  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip();
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    const request = positionRequest;
+    void getPositioning().then((positioning) =&gt; {
+      if (request !== positionRequest || !trigger.isConnected) return;
+      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () =&gt; {
+        updatePosition(trigger, floating, positioning);
+      });
+    }).catch(() =&gt; {
+      if (request === positionRequest) closeTooltip();
+    });
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    openTooltip(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip();
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      openTooltip(trigger);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  // Pinned Plot versions center plain text on dots, even when it covers
+  // the whole mark. Match by position because Plot sorts dots by radius.
+  const placePointLabels = (group) =&gt; {
+    const dots = group.previousElementSibling;
+    if (
+      !dots?.matches(&#x27;g[aria-label=&quot;dot&quot;]&#x27;) ||
+      group.getAttribute(&quot;transform&quot;) !== dots.getAttribute(&quot;transform&quot;) ||
+      getComputedStyle(group).textAnchor !== &quot;middle&quot;
+    ) return;
+
+    const radii = new Map();
+    for (const dot of dots.querySelectorAll(&quot;circle&quot;)) {
+      const center = `translate(${dot.getAttribute(&quot;cx&quot;)},${dot.getAttribute(&quot;cy&quot;)})`;
+      radii.set(center, Math.max(radii.get(center) ?? 0, dot.r.baseVal.value));
+    }
+    // Plot uses 0.32em for a single, vertically centered line. Keep other
+    // alignments and labels that fit, and measure all labels before moving any.
+    const offsets = [];
+    for (const label of group.querySelectorAll(&#x27;text[y=&quot;0.32em&quot;]:not([dy])&#x27;)) {
+      const r = radii.get(label.getAttribute(&quot;transform&quot;));
+      if (!r) continue;
+      const box = label.getBBox();
+      if (!box.width || Math.hypot(box.width, box.height) &lt;= 2 * r) continue;
+      const clearance = r + 3;
+      const y = label.transform.baseVal.getItem(0).matrix.f;
+      const top = y &gt;= clearance + box.height
+        ? -clearance - box.height
+        : clearance;
+      offsets.push([label, top - box.y]);
+    }
+    for (const [label, offset] of offsets) {
+      label.setAttribute(&quot;dy&quot;, offset);
+      label.classList.add(&quot;viz-point-label&quot;);
+    }
+  };
+  const discover = (element) =&gt; {
+    if (element.shadowRoot) listen(element.shadowRoot);
+    if (element.hasAttribute(&quot;data-plot-auto-ink&quot;)) placePointLabels(element);
+    // A guide alone identifies the selected value on a single trend line.
+    if (element.matches(&#x27;g[aria-label=&quot;line&quot;] &gt; path:only-child&#x27;)) {
+      const plot = element.parentElement.parentElement;
+      if (
+        plot?.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;) &amp;&amp;
+        plot.querySelectorAll(&#x27;:scope &gt; g:is([aria-label=&quot;line&quot;], [aria-label=&quot;area&quot;])&#x27;)
+          .length === 1
+      ) plot.classList.add(&quot;viz-scatter-trend&quot;);
+    }
+    if (element.matches(&#x27;.viz-scatter-trend &gt; g &gt; line[data-plot-highlight=&quot;guide&quot;]&#x27;)) {
+      // Paint the guide behind the dots so it doesn&#x27;t bisect them.
+      const group = element.parentElement;
+      const dots = group.parentElement.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;);
+      if (dots?.compareDocumentPosition(group) &amp; Node.DOCUMENT_POSITION_FOLLOWING) {
+        dots.before(group);
+      }
+    }
+    if (!positioningReady &amp;&amp; element.hasAttribute(&quot;data-tooltip&quot;)) {
+      // Start loading before the first hover. openTooltip retries on failure.
+      void getPositioning().catch(() =&gt; {});
+    }
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.nodeType === Node.ELEMENT_NODE) discover(node);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) discover(element);
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { type, target, addedNodes } of records) {
+        // A filter can change a metric while its Info button keeps focus.
+        if (type === &quot;attributes&quot; &amp;&amp; target === activeTrigger) {
+          const content = getContent(activeTrigger);
+          if (content) getTooltip().textContent = content;
+          else closeTooltip();
+        }
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip();
+    });
+    observer.observe(root, { childList: true, subtree: true, attributeFilter: [&quot;data-tooltip&quot;] });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip();
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  // Back/forward cache restores this same document with its current listeners.
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (!event.persisted) destroy();
+  });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (event.persisted) return;
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        if (event.persisted) return;
+        document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+        document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+        document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+        window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+        window.removeEventListener(&quot;resize&quot;, sizePicker);
+      });
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  // The frame bootstrap removes this capability before running the fragment.
+  // A navigated frame or an ordinary message cannot authorize clipboard access.
+  const copyCapability = frame.hasAttribute("data-dashboard-copy")
+    ? globalThis.crypto?.randomUUID?.()
+    : undefined;
+  if (copyCapability) {
+    globalThis.addEventListener("message", async (event) => {
+      if (
+        event.source !== frame.contentWindow ||
+        event.origin !== "null" ||
+        event.data?.type !== "dashboard-copy-image" ||
+        event.data.capability !== copyCapability ||
+        event.ports.length !== 1
+      )
+        return;
+      const [reply] = event.ports;
+      const active = () =>
+        document.hasFocus() &&
+        document.activeElement === frame &&
+        globalThis.navigator.userActivation?.isActive;
+      let timeout;
+      let copied = false;
+      try {
+        if (!active()) throw new Error("Copy requires a click");
+        // Give write() the promise during the gesture. Bound the bytes just
+        // like the Page host. The browser decodes and sanitizes image/png.
+        const png = new Promise((resolve, reject) => {
+          timeout = globalThis.setTimeout(
+            () => reject(new Error("Copy expired")),
+            5000,
+          );
+          reply.onmessage = ({ data }) => {
+            if (
+              active() &&
+              data instanceof Blob &&
+              data.type === "image/png" &&
+              data.size > 0 &&
+              data.size <= 16 * 1024 * 1024
+            )
+              resolve(data);
+            else reject(new Error("Image unavailable"));
+          };
+        });
+        // Denied writes may never read the promise.
+        void png.catch(() => {});
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": png }),
+        ]);
+        copied = true;
+      } catch {
+        return;
+      } finally {
+        globalThis.clearTimeout(timeout);
+        reply.postMessage(copied);
+        reply.close();
+      }
+      // The guest supplies the picture. Report the write in trusted host UI.
+      const status = document.createElement("div");
+      status.setAttribute("role", "status");
+      status.style.cssText =
+        "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:12px;background:CanvasText;color:Canvas;font:14px system-ui";
+      document.body.append(status);
+      status.textContent = "Chart image copied";
+      globalThis.setTimeout(() => status.remove(), 2400);
+    });
+  }
+  const initialGlobals = {
+    copyCapability,
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>
