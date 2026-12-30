@@ -1,0 +1,74 @@
+<section id="scatterlab" class="lab">
+<div class="chip">交互实验 01　·　配对数据</div>
+<h3>换一组权重，观察相同的 204 个点</h3>
+<div class="rows">
+<label>两种 Mark<select id="pair"><option>SP</option><option>SD</option><option>PD</option></select></label>
+<label>只看一片或全部验证片<select id="wafer"><option value="">6 片合并</option></select></label>
+</div>
+<div id="switch" class="action" style="margin-top:14px"></div>
+<div class="fig">
+<div class="mini" style="margin:2px 10px" aria-live="polite"><div>验证相关 r <span class="num" id="rho"></span></div><div>配对位置数<span class="num" id="count"></span></div></div>
+<svg id="scatter" role="img" viewBox="0 0 590 336"></svg>
+</div>
+<p class="hint">先比较 SP 的第二色和 CCA 第一组、第二组。切换到 PD 的第四色再做一次。每个坐标轴按当前数据自动缩放。悬停查看位置和精确得分。切片只改显示样本，训练权重保持不变。</p>
+</section>
+<!--LAB-->
+<section id="blind" class="lab">
+<div class="chip">交互实验 02　·　完全留出一种 Mark</div>
+<h3>只用另外两种 Mark，可以预测它的绝对值吗？</h3>
+<div class="rows">
+<label>被遮住的 Mark<select id="target"><option value="S">S　BF Segment</option><option value="P">P　BF Polar</option><option value="D">D　斜向分段普通 Mark</option></select></label>
+<label>按什么选模型<select id="method">
+<option value="cca">CCA 联动</option><option value="mean">同色倍率一致</option><option value="local">片内局部拟合</option><option value="default">默认模型，仅估倍率</option><option value="near">事后接近真值的参照</option></select></label>
+</div>
+<div id="choice" class="hint" style="margin-top:14px"></div>
+<div class="mini" aria-live="polite"><div>验证均值 E<span id="ma" class="num"></span></div><div>片内起伏 E<span id="wa" class="num"></span></div></div>
+<div class="scroll"><table><thead><tr><th>通道</th><th>预测 WQ</th><th>验证 WQ</th><th>相对偏差</th></tr></thead><tbody id="it"></tbody></table></div>
+<p class="hint">先保持 S 被遮住，切换 CCA 联动与同色倍率一致，观察 S3。然后换成 D，检查这两种选法是否仍然有相同的优势。所有数值均为教学数据。</p>
+</section>
+<!--LAB-->
+<script>
+(()=>{
+"use strict";
+const rows=___SCORES___, tests=___PRED___, el=id=>document.getElementById(id);
+const labels=['第二色','第三色','第四色','CCA 第一组','CCA 第二组','CCA 第三组'];
+let pos=0;
+for(const w of [...new Set(rows.SP.map(r=>r[0]))])el("wafer").add(new Option(w,w));
+labels.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{pos=i;plot()};el('switch').append(b)});
+const sum=x=>x.reduce((a,b)=>a+b,0),mean=x=>sum(x)/x.length;
+function plot(){
+ const k=el('pair').value,wa=el('wafer').value;
+ [...el('switch').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pos)));
+ const data=rows[k].filter(a=>!wa||a[0]===wa);
+ const x=data.map(a=>a[pos+2]),y=data.map(a=>a[pos+8]);
+ const mx=mean(x),my=mean(y),xx=x.map(a=>a-mx),yy=y.map(a=>a-my);
+ const rho=sum(xx.map((a,i)=>a*yy[i]))/Math.sqrt(sum(xx.map(a=>a*a))*sum(yy.map(a=>a*a)));
+ el('rho').textContent=rho.toFixed(4);el('count').textContent=data.length;
+ const sc=el('scatter');
+ const l=pos<3?k[0]+(pos+2)+' 片内偏移':k[0]+' 得分 U'+(pos-2);
+ const r=pos<3?k[1]+(pos+2)+' 片内偏移':k[1]+' 得分 V'+(pos-2);
+ sc.setAttribute('aria-label',l+' 与 '+r+' 的散点图，相关系数 '+rho.toFixed(4));
+ const m=x=>Math.max(...x.map(Math.abs))*1.085;
+ const cx=m(x),cy=m(y),X=a=>316+240*a/cx,Y=a=>143-122*a/cy;
+ let v='<g fill="#426071" font-size="15">';
+ for(const p of [-1,-.5,0,.5,1]){
+  const col=p?'#dbe8ee':'#98b3bf';
+  v+='<path stroke="'+col+'" d="M '+X(p*cx)+' 21 v244 M76 '+Y(p*cy)+' h480"/>';
+  v+='<text text-anchor="middle" x="'+X(p*cx)+'" y="289">'+(p*cx).toFixed(1)+'</text><text text-anchor="end" x="65" y="'+(Y(p*cy)+5)+'">'+(p*cy).toFixed(1)+'</text>';
+ }
+ v+='<text x="316" y="321" text-anchor="middle" font-size="17">'+l+'</text><text transform="translate(17,143) rotate(-90)" text-anchor="middle" font-size="17">'+r+'</text></g>';
+ data.forEach((a,i)=>{v+='<circle cx="'+X(x[i])+'" cy="'+Y(y[i])+'" r="'+(wa?5:3.9)+'" fill="'+(pos<3?'#426983':'#00776b')+'" fill-opacity=".73" stroke="#fff" stroke-width=".55"><title>'+a[0]+' · '+a[1]+'  ('+x[i].toFixed(3)+', '+y[i].toFixed(3)+')</title></circle>'});
+ sc.innerHTML=v;
+}
+function blind(){
+ const r=tests.find(r=>r.held===el('target').value&&r.selection===el('method').value);
+ const [,t,n,q]=r.case.match(/t([+-]\d+)_n([+-]\d+)_q(\d+)/);
+ el('choice').textContent='用 '+r.known[0]+' 与 '+r.known[1]+' 估倍率　·　t = '+(+t/100).toFixed(2)+'　Δn = '+(+n/100).toFixed(2)+'　q = '+(+q/10).toFixed(1)+'%';
+ el('ma').textContent=(+r.held_mean).toFixed(4);el('wa').textContent=(+r.held_wave).toFixed(4);
+ el('it').innerHTML=r.p.map(([a,b,e],i)=>'<tr><td>'+r.held+(2+i)+'</td><td>'+a.toPrecision(6)+'</td><td>'+b.toPrecision(6)+'</td><td style="color:'+(Math.abs(e)>1?'#a54625':'#075e61')+'">'+(e>0?'+':'')+e.toFixed(3)+'%</td></tr>').join('');
+}
+for(const id of ['pair','wafer'])el(id).onchange=plot;
+for(const id of ['target','method'])el(id).onchange=blind;
+plot();blind();
+})();
+</script>
