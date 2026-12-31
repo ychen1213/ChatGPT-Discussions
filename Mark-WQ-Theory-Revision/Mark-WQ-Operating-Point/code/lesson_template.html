@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三种 Mark 的工作点、干涉与可辨识性</title>
+<style>
+*{box-sizing:border-box}
+html{font:17px/1.84 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#193245;background:#eef3f5}
+body{max-width:1060px;margin:auto;background:white;padding:35px clamp(15px,5vw,58px) 65px;overflow-wrap:anywhere}
+header{padding:15px 0 9px;border-top:4px solid #08685f;color:#07665e;font-size:.87rem;font-weight:600;letter-spacing:.06em}
+nav{display:flex;gap:4px 17px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #d1dce1}
+nav a{font-size:15px;text-decoration:none}
+h1,h2,h3{line-height:1.45;color:#11374b;margin:1.45em 0 .66em;scroll-margin-top:18px}
+h1{font-size:clamp(26px,4.2vw,39px);margin-top:16px}
+h2{font-size:1.38rem;border-top:1px solid #cfdbdf;padding-top:20px}
+h3{font-size:1.16rem}a{color:#08665f;text-underline-offset:4px}
+p{margin:.82em 0}strong{font-weight:700}ol{padding-left:1.5em}li{padding-left:.2em;margin:.5em 0}
+img{display:block;width:100%;height:auto}
+.scroll{max-width:100%;overflow-x:auto;margin:1.1em auto}
+table{width:100%;font-variant-numeric:tabular-nums;font-size:.9rem;border-spacing:0;line-height:1.65}
+th,td{padding:9px 11px;min-width:5em;border-bottom:1px solid #dce5e6;overflow-wrap:normal}
+th{background:#ebf4f5;font-weight:600;text-align:left}tr:nth-child(even){background:#f7fafb}
+math{font:1.19rem 'Cambria Math','STIX Two Math',math;display:block;min-width:max-content;margin:6px auto}
+#lab{background:#edf6f6;padding:18px;border-radius:10px}#lab h3{margin-top:0}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+select,label{color:#143c50;font:inherit;font-size:15px}select{display:block;border:1px solid #b7cfd1;background:white;padding:10px;width:100%;border-radius:7px}
+.card{padding:10px 14px;background:white;line-height:1.6;color:#355365;font-size:.91rem;border-radius:7px}
+.card b{display:block;font-size:1.3rem;color:#07685e;font-variant-numeric:tabular-nums}
+#lab small{display:block;font-size:14px}#lab table{background:white}#lab tr.best{background:#ccede4}
+@media print{body,html{font-size:11pt;background:white}body{padding:0}nav{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}}
+</style>
+<body>
+<header>PH　·　三种 Mark　·　四波长　·　工作点与量测误差</header>
+<nav><a href="#c2">两批迁移</a><a href="#c3">干涉边缘</a><a href="#lab">交互核验</a><a href="#c4">读数盲区</a><a href="#c5">估计器反号</a><a href="#c6">空间与 PCA</a><a href="#c7">读数设计</a><a href="#c8">现场实施</a></nav>
+<article>
+<!--SPLIT-->
+<section id="lab">
+<h3>交互核验　·　哪组参考量还保留了第二个方向？</h3>
+<small>固定 3.4 nm 后切换截断阶数，再固定 28 × 6 改变界面起伏。上方读数始终使用 635 nm 参考，下表仅比较参考选择。数值来自教学 RCWA 与假设噪声。</small>
+<div class="bar">
+<label>求解截断<select id="cut"><option value="20">20 × 4</option><option value="28" selected>28 × 6</option><option value="32">32 × 7</option></select></label>
+<label>埋藏界面峰谷差 u<select id="wave"></select></label>
+</div>
+<div class="bar" id="cards" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>参考波长</th><th>RJ 条件数</th><th>最弱方向信噪幅度比</th><th>完整 12 通道</th></tr></thead><tbody id="res"></tbody></table></div>
+<small>绿色行对应四种参考中较高的最弱方向信噪幅度比。它仅适用于本示例的噪声和激励假设。32 × 7 仅在 3.4 nm 计算局部斜率。</small>
+</section>
+<script>
+(()=>{
+const [grid,noise,anchors]=___DATA___, get=id=>document.getElementById(id),cut=get('cut'),x=get('wave');
+function fill(){
+const prev=x.value||'3.4';x.replaceChildren();
+grid.filter(t=>t.M===cut.value).forEach(t=>x.add(new Option(t.u_nm+' nm',t.u_nm)));
+x.value=[...x.options].some(o=>o.value===prev)?prev:'3.4';show();
+}
+function show(){
+const pick=t=>t.M===cut.value&&t.u_nm===x.value, r=grid.find(pick), v=noise.find(pick), a=anchors.filter(pick);
+const cells=[['理论 α',r.alpha],['含噪总体 OLS 的 α',v.ols_alpha],['理论 β',r.beta],['完整 J 最小奇异值',r.minJ]];
+get('cards').innerHTML=cells.map(([key,y])=>'<div class="card">'+key+'<b>'+Number(y).toFixed(4)+'</b></div>').join('');
+const high=Math.max(...a.map(q=>+q.minSNR));
+get('res').innerHTML=a.map(q=>'<tr class="'+(+q.minSNR===high?'best':'')+'"><td>'+q.anchor+' nm</td><td>'+Number(q.cond).toFixed(2)+'</td><td>'+Number(q.minSNR).toFixed(4)+'</td><td>'+Number(q.minSNR_full).toFixed(4)+'</td></tr>').join('');
+}
+cut.onchange=fill;x.onchange=show;fill();
+})();
+</script>
