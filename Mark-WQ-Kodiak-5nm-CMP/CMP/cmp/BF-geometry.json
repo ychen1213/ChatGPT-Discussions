@@ -1,0 +1,42 @@
+{
+ "detailed": true,
+ "mode": "fast",
+ "checked_step": 10,
+ "warnings": 0,
+ "rows": [
+  {
+   "check": "周期接缝",
+   "step": 5,
+   "detail": "U / S 对边高度差最大 0 nm",
+   "warning": false,
+   "u_nm": -1131.3708498984759,
+   "s_nm": -1129.1081081986788,
+   "du": 1.0,
+   "ds": 0.0,
+   "z_nm": -280.0
+  },
+  {
+   "check": "周期接缝",
+   "step": 7,
+   "detail": "U / S 对边高度差最大 0 nm",
+   "warning": false,
+   "u_nm": -1131.3708498984759,
+   "s_nm": -1129.1081081986788,
+   "du": 1.0,
+   "ds": 0.0,
+   "z_nm": -20.0
+  },
+  {
+   "check": "分层与支撑",
+   "step": 10,
+   "detail": "42 层 · 重叠 9.31e-10 nm² · Si 超出下层 0 nm²",
+   "warning": false
+  },
+  {
+   "check": "矢量切片与界面",
+   "step": 10,
+   "detail": "4032 点 · 不一致 0 · 其中意外空气 0",
+   "warning": false
+  }
+ ]
+}

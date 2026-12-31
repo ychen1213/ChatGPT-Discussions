@@ -1,0 +1,542 @@
+{
+  "format": "mark-structure/1",
+  "application": "Meridian",
+  "parameters": {
+    "mark.pitch_nm": 3200,
+    "mark.duty": 0.5,
+    "mark.length_nm": 256000.0,
+    "mark.width_nm": 48000.0,
+    "mark.gap_nm": 0.0,
+    "s01.thickness_nm": 650,
+    "s02.thickness_nm": 100,
+    "s02.transfer": 1.0,
+    "s03.bias_nm": 0,
+    "s03.mask_radius_nm": 0.0,
+    "s04.depth_nm": 280,
+    "s04.angle": 90.0,
+    "s04.top_round_nm": 0.0,
+    "s04.round_nm": 0.0,
+    "s04.bump_nm": 0.0,
+    "s04.span_nm": 565.685425,
+    "s04.loading_nm": 0.0,
+    "s04.loading_width_nm": 300.0,
+    "s04.slices": 8,
+    "s06.thickness_nm": 50,
+    "s07.z_nm": 0,
+    "s07.overpolish_nm": 2,
+    "s07.residual_nm": 0.0,
+    "s07.wear_nm": 2,
+    "s07.erosion_nm": 4,
+    "s07.dense_width_nm": 180.0,
+    "s07.erosion_span_nm": 120.0,
+    "s07.dish_nm": 18,
+    "s07.span_nm": 300,
+    "s07.slices": 8,
+    "s08.thickness_nm": 5.1,
+    "s08.transfer": 1.0,
+    "s09.thickness_nm": 15.8,
+    "s09.transfer": 1.0,
+    "s10.thickness_nm": 170,
+    "s10.transfer": 1.0
+  },
+  "labels": {
+    "mark.pitch_nm": "光罩 · 轴向周期 nm",
+    "mark.duty": "光罩 · 粗占空比 0–1",
+    "mark.length_nm": "双翼外框 · 总长 nm",
+    "mark.width_nm": "双翼外框 · 宽度 nm",
+    "mark.gap_nm": "双翼外框 · 中央间隙 nm",
+    "s01.thickness_nm": "01 Si 衬底 · 厚度 nm",
+    "s02.thickness_nm": "02 PR 垂直沉积 · 厚度 nm",
+    "s02.transfer": "02 PR 垂直沉积 · 表面起伏传递率",
+    "s03.bias_nm": "03 PR 曝光显影 / 图形化 · 单边偏置 nm",
+    "s03.mask_radius_nm": "03 PR 曝光显影 / 图形化 · 光罩平面圆角 nm",
+    "s04.depth_nm": "04 Si 定向刻蚀 · 刻蚀深度 nm",
+    "s04.angle": "04 Si 定向刻蚀 · 侧壁角 °",
+    "s04.top_round_nm": "04 Si 定向刻蚀 · 上口圆角 nm",
+    "s04.round_nm": "04 Si 定向刻蚀 · 沟底圆角 nm",
+    "s04.bump_nm": "04 Si 定向刻蚀 · 底面上凸 nm",
+    "s04.span_nm": "04 Si 定向刻蚀 · 过渡半宽 nm",
+    "s04.loading_nm": "04 Si 定向刻蚀 · 窄槽最大减深 nm",
+    "s04.loading_width_nm": "04 Si 定向刻蚀 · 负载参考宽度 nm",
+    "s04.slices": "04 Si 定向刻蚀 · 轮廓分段数",
+    "s06.thickness_nm": "06 SOD 平坦沉积 · 厚度 nm",
+    "s07.z_nm": "07  CMP 至 Z · 目标 Z nm",
+    "s07.overpolish_nm": "07  CMP 至 Z · 附加过抛量 nm",
+    "s07.residual_nm": "07  CMP 至 Z · 欠抛留膜量 nm",
+    "s07.wear_nm": "07  CMP 至 Z · 停止层额外磨损 nm",
+    "s07.erosion_nm": "07  CMP 至 Z · 密集区侵蚀 nm",
+    "s07.dense_width_nm": "07  CMP 至 Z · 密集线宽和间距上限 nm",
+    "s07.erosion_span_nm": "07  CMP 至 Z · 侵蚀过渡宽 nm",
+    "s07.dish_nm": "07  CMP 至 Z · 中心凹陷 nm",
+    "s07.span_nm": "07  CMP 至 Z · 过渡半宽 nm",
+    "s07.slices": "07  CMP 至 Z · 轮廓分段数",
+    "s08.thickness_nm": "08 SiO2 垂直沉积 · 厚度 nm",
+    "s08.transfer": "08 SiO2 垂直沉积 · 表面起伏传递率",
+    "s09.thickness_nm": "09 SiN 垂直沉积 · 厚度 nm",
+    "s09.transfer": "09 SiN 垂直沉积 · 表面起伏传递率",
+    "s10.thickness_nm": "10 PR 垂直沉积 · 厚度 nm",
+    "s10.transfer": "10 PR 垂直沉积 · 表面起伏传递率"
+  },
+  "target": {
+    "kind": "BF",
+    "pitch": {
+      "$param": "mark.pitch_nm"
+    },
+    "fine": 300,
+    "duty": {
+      "$param": "mark.duty"
+    },
+    "fill": 0.5,
+    "line": "X",
+    "mode": "auto",
+    "axis": "auto",
+    "gds": "",
+    "cell": "",
+    "mapping": {
+      "CORE": "1/0"
+    },
+    "center": null,
+    "clipped": false,
+    "length_nm": {
+      "$param": "mark.length_nm"
+    },
+    "width_nm": {
+      "$param": "mark.width_nm"
+    },
+    "gap_nm": {
+      "$param": "mark.gap_nm"
+    },
+    "adjustments": {},
+    "polar_axis": "X",
+    "polar_bump": "XY",
+    "coarse_axis": "X",
+    "segment_angle": 0.0,
+    "polar_zones": "XY",
+    "polar_depth": "FOLLOW",
+    "profile_revision": 1
+  },
+  "recipe": {
+    "format": "mark-flow/1",
+    "regional_profiles": true,
+    "name": "BF · CMP 凹陷与侵蚀",
+    "steps": [
+      {
+        "op": "wafer",
+        "mat": "Si",
+        "nm": {
+          "$param": "s01.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "硅衬底",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "PR",
+        "nm": {
+          "$param": "s02.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "涂胶",
+        "on": true,
+        "note": "",
+        "profile": {
+          "transfer": {
+            "$param": "s02.transfer"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "pattern",
+        "mat": "PR",
+        "nm": {
+          "$param": "s03.bias_nm"
+        },
+        "mask": "CORE",
+        "invert": false,
+        "name": "显影保留图内",
+        "on": true,
+        "note": "",
+        "profile": {
+          "mask_radius_nm": {
+            "$param": "s03.mask_radius_nm"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "etch",
+        "mat": "Si",
+        "nm": {
+          "$param": "s04.depth_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "转移到 Si",
+        "on": true,
+        "note": "",
+        "profile": {
+          "angle": {
+            "$param": "s04.angle"
+          },
+          "top_round_nm": {
+            "$param": "s04.top_round_nm"
+          },
+          "round_nm": {
+            "$param": "s04.round_nm"
+          },
+          "bump_nm": {
+            "$param": "s04.bump_nm"
+          },
+          "span_nm": {
+            "$param": "s04.span_nm"
+          },
+          "loading_nm": {
+            "$param": "s04.loading_nm"
+          },
+          "loading_width_nm": {
+            "$param": "s04.loading_width_nm"
+          },
+          "slices": {
+            "$param": "s04.slices"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "strip",
+        "mat": "PR",
+        "nm": 0.0,
+        "mask": "",
+        "invert": false,
+        "name": "去胶",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "planar",
+        "mat": "SOD",
+        "nm": {
+          "$param": "s06.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "SOD 平坦填充",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "cmp",
+        "mat": "",
+        "nm": {
+          "$param": "s07.z_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "指定高度 · 经验 CMP",
+        "on": true,
+        "note": "",
+        "profile": {
+          "overpolish_nm": {
+            "$param": "s07.overpolish_nm"
+          },
+          "wear_nm": {
+            "$param": "s07.wear_nm"
+          },
+          "erosion_nm": {
+            "$param": "s07.erosion_nm"
+          },
+          "dish_nm": {
+            "$param": "s07.dish_nm"
+          },
+          "span_nm": {
+            "$param": "s07.span_nm"
+          },
+          "residual_nm": {
+            "$param": "s07.residual_nm"
+          },
+          "dense_width_nm": {
+            "$param": "s07.dense_width_nm"
+          },
+          "erosion_span_nm": {
+            "$param": "s07.erosion_span_nm"
+          },
+          "slices": {
+            "$param": "s07.slices"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "SiO2",
+        "nm": {
+          "$param": "s08.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {
+          "transfer": {
+            "$param": "s08.transfer"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "SiN",
+        "nm": {
+          "$param": "s09.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {
+          "transfer": {
+            "$param": "s09.transfer"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "PR",
+        "nm": {
+          "$param": "s10.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {
+          "transfer": {
+            "$param": "s10.transfer"
+          }
+        },
+        "group": ""
+      }
+    ],
+    "notes": []
+  },
+  "optics": {
+    "last": 850,
+    "materials": {
+      "Si": {
+        "record": {
+          "name": "Si",
+          "version": "AWO",
+          "source": "项目 AWO 0.2 的常数表",
+          "rows": [
+            [
+              532.0,
+              4.1432,
+              0.0329452
+            ],
+            [
+              635.0,
+              3.87,
+              0.015938
+            ],
+            [
+              780.0,
+              3.691,
+              0.0063933
+            ],
+            [
+              840.0,
+              3.647,
+              0.0039439
+            ],
+            [
+              850.0,
+              3.641,
+              0.003612
+            ]
+          ],
+          "kind": "项目示例",
+          "note": "单晶 Si，保留旧项目的数值精度",
+          "dn": 0.0,
+          "dk": 0.0
+        },
+        "delta_n": 0.0,
+        "delta_k": 0.0
+      },
+      "PR": {
+        "record": {
+          "name": "PR",
+          "version": "AWO",
+          "source": "项目提供的四通道 PR 表",
+          "rows": [
+            [
+              532.0,
+              1.53,
+              0.0084
+            ],
+            [
+              635.0,
+              1.52,
+              0.0094
+            ],
+            [
+              780.0,
+              1.514,
+              0.0093
+            ],
+            [
+              840.0,
+              1.51314285714,
+              0.00921428571
+            ],
+            [
+              850.0,
+              1.513,
+              0.0092
+            ]
+          ],
+          "kind": "项目示例",
+          "note": "840 nm 由 780 和 850 线性插值",
+          "dn": 0.0,
+          "dk": 0.0
+        },
+        "delta_n": 0.0,
+        "delta_k": 0.0
+      },
+      "SOD": {
+        "record": {
+          "name": "SOD",
+          "version": "AWO",
+          "source": "项目 AWO 的 Cauchy 假设",
+          "rows": [
+            [
+              532.0,
+              1.4666136482075114,
+              0.0
+            ],
+            [
+              635.0,
+              1.462927223145702,
+              0.0
+            ],
+            [
+              780.0,
+              1.46,
+              0.0
+            ],
+            [
+              840.0,
+              1.4592075232459847,
+              0.0
+            ],
+            [
+              850.0,
+              1.4590914964431068,
+              0.0
+            ]
+          ],
+          "kind": "项目示例",
+          "note": "780 nm 的 n=1.46，待实测",
+          "dn": 0.0,
+          "dk": 0.0
+        },
+        "delta_n": 0.0,
+        "delta_k": 0.0
+      },
+      "SiO2": {
+        "record": {
+          "name": "SiO2",
+          "version": "Malitson",
+          "source": "https://refractiveindex.info/?shelf=main&book=SiO2&page=Malitson",
+          "rows": [
+            [
+              532.0,
+              1.4607063448921331,
+              0.0
+            ],
+            [
+              635.0,
+              1.456954328108309,
+              0.0
+            ],
+            [
+              780.0,
+              1.453671248235113,
+              0.0
+            ],
+            [
+              840.0,
+              1.4526553936728077,
+              0.0
+            ],
+            [
+              850.0,
+              1.4524982860552091,
+              0.0
+            ]
+          ],
+          "kind": "参考公式",
+          "note": "熔融石英色散近似薄膜，k=0",
+          "dn": 0.0,
+          "dk": 0.0
+        },
+        "delta_n": 0.0,
+        "delta_k": 0.0
+      },
+      "SiN": {
+        "record": {
+          "name": "SiN",
+          "version": "Philipp",
+          "source": "https://refractiveindex.info/?shelf=main&book=Si3N4&page=Philipp",
+          "rows": [
+            [
+              532.0,
+              2.0268524862114847,
+              0.0
+            ],
+            [
+              635.0,
+              2.010229407229291,
+              0.0
+            ],
+            [
+              780.0,
+              1.9974392707483264,
+              0.0
+            ],
+            [
+              840.0,
+              1.9940367238457952,
+              0.0
+            ],
+            [
+              850.0,
+              1.9935406637830737,
+              0.0
+            ]
+          ],
+          "kind": "参考公式",
+          "note": "Si₃N₄ 色散，k=0",
+          "dn": 0.0,
+          "dk": 0.0
+        },
+        "delta_n": 0.0,
+        "delta_k": 0.0
+      }
+    }
+  }
+}

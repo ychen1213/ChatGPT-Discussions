@@ -1,0 +1,1046 @@
+{
+  "format": "mark-structure/1",
+  "application": "Meridian",
+  "parameters": {
+    "mark.pitch_nm": 3200,
+    "mark.fine_nm": 200,
+    "mark.duty": 0.5,
+    "mark.fill": 0.115,
+    "mark.line": "X",
+    "mark.length_nm": 256000.0,
+    "mark.width_nm": 48000.0,
+    "mark.gap_nm": 0.0,
+    "s01.thickness_nm": 650,
+    "s02.thickness_nm": 120,
+    "s02.transfer": 1.0,
+    "s03.thickness_nm": 80,
+    "s03.transfer": 1.0,
+    "s04.bias_nm": 0,
+    "s04.mask_radius_nm": 0.0,
+    "s05.depth_nm": 120,
+    "s05.angle": 90.0,
+    "s05.top_round_nm": 0.0,
+    "s05.round_nm": 0.0,
+    "s05.bump_nm": 0.0,
+    "s05.span_nm": 565.685425,
+    "s05.loading_nm": 0.0,
+    "s05.loading_width_nm": 300.0,
+    "s05.slices": 8,
+    "s05.fine_depth_nm": 0.0,
+    "s05.fine_angle": 0.0,
+    "s05.fine_angle_left": 0.0,
+    "s05.fine_angle_right": 0.0,
+    "s05.fine_top_round_nm": -1.0,
+    "s05.fine_depth_b_nm": 0.0,
+    "s05.fine_angle_b": 0.0,
+    "s05.fine_angle_b_left": 0.0,
+    "s05.fine_angle_b_right": 0.0,
+    "s05.fine_top_round_b_nm": -1.0,
+    "s05.fine_round_nm": -1.0,
+    "s05.fine_bump_nm": 0.0,
+    "s05.fine_span_nm": 75.0,
+    "s05.fine_loading_nm": 0.0,
+    "s05.fine_loading_width_nm": 150.0,
+    "s05.zone_shift_nm": 0.0,
+    "s05.zone_duty": 0.0,
+    "s05.shared": 0.0,
+    "s05.zone_blend_nm": 20.0,
+    "s07.thickness_nm": 70,
+    "s07.side_nm": -1.0,
+    "s07.cap_layers": 6,
+    "s07.arc_segments": 12,
+    "s08.depth_nm": 70,
+    "s08.angle": 90.0,
+    "s08.top_round_nm": 0.0,
+    "s08.round_nm": 0.0,
+    "s08.bump_nm": 0.0,
+    "s08.span_nm": 565.685425,
+    "s08.loading_nm": 0.0,
+    "s08.loading_width_nm": 300.0,
+    "s08.slices": 8,
+    "s08.fine_depth_nm": 0.0,
+    "s08.fine_angle": 0.0,
+    "s08.fine_angle_left": 0.0,
+    "s08.fine_angle_right": 0.0,
+    "s08.fine_top_round_nm": -1.0,
+    "s08.fine_depth_b_nm": 0.0,
+    "s08.fine_angle_b": 0.0,
+    "s08.fine_angle_b_left": 0.0,
+    "s08.fine_angle_b_right": 0.0,
+    "s08.fine_top_round_b_nm": -1.0,
+    "s08.fine_round_nm": -1.0,
+    "s08.fine_bump_nm": 0.0,
+    "s08.fine_span_nm": 75.0,
+    "s08.fine_loading_nm": 0.0,
+    "s08.fine_loading_width_nm": 150.0,
+    "s08.zone_shift_nm": 0.0,
+    "s08.zone_duty": 0.0,
+    "s08.shared": 0.0,
+    "s08.zone_blend_nm": 20.0,
+    "s10.depth_nm": 280,
+    "s10.angle": 87,
+    "s10.top_round_nm": 3,
+    "s10.round_nm": 6,
+    "s10.bump_nm": 50,
+    "s10.span_nm": 565.685425,
+    "s10.loading_nm": 0.0,
+    "s10.loading_width_nm": 300.0,
+    "s10.slices": 8,
+    "s10.fine_depth_nm": 250,
+    "s10.fine_angle": 89,
+    "s10.fine_angle_left": 0.0,
+    "s10.fine_angle_right": 0.0,
+    "s10.fine_top_round_nm": -1.0,
+    "s10.fine_depth_b_nm": 235,
+    "s10.fine_angle_b": 88.5,
+    "s10.fine_angle_b_left": 0.0,
+    "s10.fine_angle_b_right": 0.0,
+    "s10.fine_top_round_b_nm": -1.0,
+    "s10.fine_round_nm": -1.0,
+    "s10.fine_bump_nm": 0.0,
+    "s10.fine_span_nm": 75.0,
+    "s10.fine_loading_nm": 0.0,
+    "s10.fine_loading_width_nm": 150.0,
+    "s10.zone_shift_nm": 0.0,
+    "s10.zone_duty": 0.0,
+    "s10.shared": 0.0,
+    "s10.zone_blend_nm": 20.0,
+    "s12.thickness_nm": 50,
+    "s13.overpolish_nm": 2,
+    "s13.residual_nm": 0.0,
+    "s13.wear_nm": 2,
+    "s13.erosion_nm": 4,
+    "s13.dense_width_nm": 180.0,
+    "s13.erosion_span_nm": 120.0,
+    "s13.dish_nm": 18,
+    "s13.span_nm": 300,
+    "s13.slices": 8,
+    "s13.fine_dish_nm": 4,
+    "s13.fine_span_nm": 8,
+    "s13.zone_shift_nm": 0.0,
+    "s13.zone_duty": 0.0,
+    "s14.thickness_nm": 5.1,
+    "s14.transfer": 1.0,
+    "s15.thickness_nm": 15.8,
+    "s15.transfer": 1.0,
+    "s16.thickness_nm": 170,
+    "s16.transfer": 1.0
+  },
+  "labels": {
+    "mark.pitch_nm": "光罩 · 轴向周期 nm",
+    "mark.fine_nm": "光罩 · 细周期 nm",
+    "mark.duty": "光罩 · 粗占空比 0–1",
+    "mark.fill": "光罩 · 细占空比 0–1",
+    "mark.line": "光罩 · 细条方向 X / Y",
+    "mark.length_nm": "双翼外框 · 总长 nm",
+    "mark.width_nm": "双翼外框 · 宽度 nm",
+    "mark.gap_nm": "双翼外框 · 中央间隙 nm",
+    "s01.thickness_nm": "01 Si 衬底 · 厚度 nm",
+    "s02.thickness_nm": "02 Mandrel 垂直沉积 · 厚度 nm",
+    "s02.transfer": "02 Mandrel 垂直沉积 · 表面起伏传递率",
+    "s03.thickness_nm": "03 PR 垂直沉积 · 厚度 nm",
+    "s03.transfer": "03 PR 垂直沉积 · 表面起伏传递率",
+    "s04.bias_nm": "04 PR 曝光显影 / 图形化 · 单边偏置 nm",
+    "s04.mask_radius_nm": "04 PR 曝光显影 / 图形化 · 光罩平面圆角 nm",
+    "s05.depth_nm": "05 Mandrel 定向刻蚀 · 刻蚀深度 nm",
+    "s05.angle": "05 Mandrel 定向刻蚀 · 侧壁角 °",
+    "s05.top_round_nm": "05 Mandrel 定向刻蚀 · 上口圆角 nm",
+    "s05.round_nm": "05 Mandrel 定向刻蚀 · 沟底圆角 nm",
+    "s05.bump_nm": "05 Mandrel 定向刻蚀 · 底面上凸 nm",
+    "s05.span_nm": "05 Mandrel 定向刻蚀 · 过渡半宽 nm",
+    "s05.loading_nm": "05 Mandrel 定向刻蚀 · 窄槽最大减深 nm",
+    "s05.loading_width_nm": "05 Mandrel 定向刻蚀 · 负载参考宽度 nm",
+    "s05.slices": "05 Mandrel 定向刻蚀 · 轮廓分段数",
+    "s05.fine_depth_nm": "05 Mandrel 定向刻蚀 · 细沟 A 刻深 nm",
+    "s05.fine_angle": "05 Mandrel 定向刻蚀 · 细沟 A 侧壁角 °",
+    "s05.fine_angle_left": "05 Mandrel 定向刻蚀 · 细沟 A 左壁 °",
+    "s05.fine_angle_right": "05 Mandrel 定向刻蚀 · 细沟 A 右壁 °",
+    "s05.fine_top_round_nm": "05 Mandrel 定向刻蚀 · 细沟 A 上口圆角 nm",
+    "s05.fine_depth_b_nm": "05 Mandrel 定向刻蚀 · 细沟 B 刻深 nm",
+    "s05.fine_angle_b": "05 Mandrel 定向刻蚀 · 细沟 B 侧壁角 °",
+    "s05.fine_angle_b_left": "05 Mandrel 定向刻蚀 · 细沟 B 左壁 °",
+    "s05.fine_angle_b_right": "05 Mandrel 定向刻蚀 · 细沟 B 右壁 °",
+    "s05.fine_top_round_b_nm": "05 Mandrel 定向刻蚀 · 细沟 B 上口圆角 nm",
+    "s05.fine_round_nm": "05 Mandrel 定向刻蚀 · 细沟底圆角 nm",
+    "s05.fine_bump_nm": "05 Mandrel 定向刻蚀 · 细沟底面上凸 nm",
+    "s05.fine_span_nm": "05 Mandrel 定向刻蚀 · 细沟过渡半宽 nm",
+    "s05.fine_loading_nm": "05 Mandrel 定向刻蚀 · 细沟最大减深 nm",
+    "s05.fine_loading_width_nm": "05 Mandrel 定向刻蚀 · 细沟负载参考宽度 nm",
+    "s05.zone_shift_nm": "05 Mandrel 定向刻蚀 · 分区沿 U 偏移 nm",
+    "s05.zone_duty": "05 Mandrel 定向刻蚀 · 分区粗台占比 0–1",
+    "s05.shared": "05 Mandrel 定向刻蚀 · 全开口共用参数 0/1",
+    "s05.zone_blend_nm": "05 Mandrel 定向刻蚀 · 深度过渡宽 nm",
+    "s07.thickness_nm": "07 SiN 共形沉积 · 厚度 nm",
+    "s07.side_nm": "07 SiN 共形沉积 · 侧壁膜厚 nm",
+    "s07.cap_layers": "07 SiN 共形沉积 · 顶角 Z 分层数",
+    "s07.arc_segments": "07 SiN 共形沉积 · 面内每 90° 弧段数",
+    "s08.depth_nm": "08 SiN 定向刻蚀 · 刻蚀深度 nm",
+    "s08.angle": "08 SiN 定向刻蚀 · 侧壁角 °",
+    "s08.top_round_nm": "08 SiN 定向刻蚀 · 上口圆角 nm",
+    "s08.round_nm": "08 SiN 定向刻蚀 · 沟底圆角 nm",
+    "s08.bump_nm": "08 SiN 定向刻蚀 · 底面上凸 nm",
+    "s08.span_nm": "08 SiN 定向刻蚀 · 过渡半宽 nm",
+    "s08.loading_nm": "08 SiN 定向刻蚀 · 窄槽最大减深 nm",
+    "s08.loading_width_nm": "08 SiN 定向刻蚀 · 负载参考宽度 nm",
+    "s08.slices": "08 SiN 定向刻蚀 · 轮廓分段数",
+    "s08.fine_depth_nm": "08 SiN 定向刻蚀 · 细沟 A 刻深 nm",
+    "s08.fine_angle": "08 SiN 定向刻蚀 · 细沟 A 侧壁角 °",
+    "s08.fine_angle_left": "08 SiN 定向刻蚀 · 细沟 A 左壁 °",
+    "s08.fine_angle_right": "08 SiN 定向刻蚀 · 细沟 A 右壁 °",
+    "s08.fine_top_round_nm": "08 SiN 定向刻蚀 · 细沟 A 上口圆角 nm",
+    "s08.fine_depth_b_nm": "08 SiN 定向刻蚀 · 细沟 B 刻深 nm",
+    "s08.fine_angle_b": "08 SiN 定向刻蚀 · 细沟 B 侧壁角 °",
+    "s08.fine_angle_b_left": "08 SiN 定向刻蚀 · 细沟 B 左壁 °",
+    "s08.fine_angle_b_right": "08 SiN 定向刻蚀 · 细沟 B 右壁 °",
+    "s08.fine_top_round_b_nm": "08 SiN 定向刻蚀 · 细沟 B 上口圆角 nm",
+    "s08.fine_round_nm": "08 SiN 定向刻蚀 · 细沟底圆角 nm",
+    "s08.fine_bump_nm": "08 SiN 定向刻蚀 · 细沟底面上凸 nm",
+    "s08.fine_span_nm": "08 SiN 定向刻蚀 · 细沟过渡半宽 nm",
+    "s08.fine_loading_nm": "08 SiN 定向刻蚀 · 细沟最大减深 nm",
+    "s08.fine_loading_width_nm": "08 SiN 定向刻蚀 · 细沟负载参考宽度 nm",
+    "s08.zone_shift_nm": "08 SiN 定向刻蚀 · 分区沿 U 偏移 nm",
+    "s08.zone_duty": "08 SiN 定向刻蚀 · 分区粗台占比 0–1",
+    "s08.shared": "08 SiN 定向刻蚀 · 全开口共用参数 0/1",
+    "s08.zone_blend_nm": "08 SiN 定向刻蚀 · 深度过渡宽 nm",
+    "s10.depth_nm": "10 Si 定向刻蚀 · 刻蚀深度 nm",
+    "s10.angle": "10 Si 定向刻蚀 · 侧壁角 °",
+    "s10.top_round_nm": "10 Si 定向刻蚀 · 上口圆角 nm",
+    "s10.round_nm": "10 Si 定向刻蚀 · 沟底圆角 nm",
+    "s10.bump_nm": "10 Si 定向刻蚀 · 底面上凸 nm",
+    "s10.span_nm": "10 Si 定向刻蚀 · 过渡半宽 nm",
+    "s10.loading_nm": "10 Si 定向刻蚀 · 窄槽最大减深 nm",
+    "s10.loading_width_nm": "10 Si 定向刻蚀 · 负载参考宽度 nm",
+    "s10.slices": "10 Si 定向刻蚀 · 轮廓分段数",
+    "s10.fine_depth_nm": "10 Si 定向刻蚀 · 细沟 A 刻深 nm",
+    "s10.fine_angle": "10 Si 定向刻蚀 · 细沟 A 侧壁角 °",
+    "s10.fine_angle_left": "10 Si 定向刻蚀 · 细沟 A 左壁 °",
+    "s10.fine_angle_right": "10 Si 定向刻蚀 · 细沟 A 右壁 °",
+    "s10.fine_top_round_nm": "10 Si 定向刻蚀 · 细沟 A 上口圆角 nm",
+    "s10.fine_depth_b_nm": "10 Si 定向刻蚀 · 细沟 B 刻深 nm",
+    "s10.fine_angle_b": "10 Si 定向刻蚀 · 细沟 B 侧壁角 °",
+    "s10.fine_angle_b_left": "10 Si 定向刻蚀 · 细沟 B 左壁 °",
+    "s10.fine_angle_b_right": "10 Si 定向刻蚀 · 细沟 B 右壁 °",
+    "s10.fine_top_round_b_nm": "10 Si 定向刻蚀 · 细沟 B 上口圆角 nm",
+    "s10.fine_round_nm": "10 Si 定向刻蚀 · 细沟底圆角 nm",
+    "s10.fine_bump_nm": "10 Si 定向刻蚀 · 细沟底面上凸 nm",
+    "s10.fine_span_nm": "10 Si 定向刻蚀 · 细沟过渡半宽 nm",
+    "s10.fine_loading_nm": "10 Si 定向刻蚀 · 细沟最大减深 nm",
+    "s10.fine_loading_width_nm": "10 Si 定向刻蚀 · 细沟负载参考宽度 nm",
+    "s10.zone_shift_nm": "10 Si 定向刻蚀 · 分区沿 U 偏移 nm",
+    "s10.zone_duty": "10 Si 定向刻蚀 · 分区粗台占比 0–1",
+    "s10.shared": "10 Si 定向刻蚀 · 全开口共用参数 0/1",
+    "s10.zone_blend_nm": "10 Si 定向刻蚀 · 深度过渡宽 nm",
+    "s12.thickness_nm": "12 SOD 平坦沉积 · 厚度 nm",
+    "s13.overpolish_nm": "13 Si CMP 停在材料 · 过抛量 nm",
+    "s13.residual_nm": "13 Si CMP 停在材料 · 欠抛留膜量 nm",
+    "s13.wear_nm": "13 Si CMP 停在材料 · 停止层额外磨损 nm",
+    "s13.erosion_nm": "13 Si CMP 停在材料 · 密集区侵蚀 nm",
+    "s13.dense_width_nm": "13 Si CMP 停在材料 · 密集线宽和间距上限 nm",
+    "s13.erosion_span_nm": "13 Si CMP 停在材料 · 侵蚀过渡宽 nm",
+    "s13.dish_nm": "13 Si CMP 停在材料 · 中心凹陷 nm",
+    "s13.span_nm": "13 Si CMP 停在材料 · 过渡半宽 nm",
+    "s13.slices": "13 Si CMP 停在材料 · 轮廓分段数",
+    "s13.fine_dish_nm": "13 Si CMP 停在材料 · 细沟中心凹陷 nm",
+    "s13.fine_span_nm": "13 Si CMP 停在材料 · 细沟过渡半宽 nm",
+    "s13.zone_shift_nm": "13 Si CMP 停在材料 · 分区沿 U 偏移 nm",
+    "s13.zone_duty": "13 Si CMP 停在材料 · 分区粗台占比 0–1",
+    "s14.thickness_nm": "14 SiO2 垂直沉积 · 厚度 nm",
+    "s14.transfer": "14 SiO2 垂直沉积 · 表面起伏传递率",
+    "s15.thickness_nm": "15 SiN 垂直沉积 · 厚度 nm",
+    "s15.transfer": "15 SiN 垂直沉积 · 表面起伏传递率",
+    "s16.thickness_nm": "16 PR 垂直沉积 · 厚度 nm",
+    "s16.transfer": "16 PR 垂直沉积 · 表面起伏传递率"
+  },
+  "target": {
+    "kind": "Segment",
+    "pitch": {
+      "$param": "mark.pitch_nm"
+    },
+    "fine": {
+      "$param": "mark.fine_nm"
+    },
+    "duty": {
+      "$param": "mark.duty"
+    },
+    "fill": {
+      "$param": "mark.fill"
+    },
+    "line": {
+      "$param": "mark.line"
+    },
+    "mode": "auto",
+    "axis": "auto",
+    "gds": "",
+    "cell": "",
+    "mapping": {
+      "CORE": "1/0"
+    },
+    "center": null,
+    "clipped": false,
+    "length_nm": {
+      "$param": "mark.length_nm"
+    },
+    "width_nm": {
+      "$param": "mark.width_nm"
+    },
+    "gap_nm": {
+      "$param": "mark.gap_nm"
+    },
+    "adjustments": {},
+    "polar_axis": "X",
+    "polar_bump": "XY",
+    "coarse_axis": "X",
+    "segment_angle": 0.0,
+    "polar_zones": "XY",
+    "polar_depth": "FOLLOW",
+    "profile_revision": 1
+  },
+  "recipe": {
+    "format": "mark-flow/1",
+    "regional_profiles": true,
+    "name": "Segment · CMP 凹陷与侵蚀",
+    "steps": [
+      {
+        "op": "wafer",
+        "mat": "Si",
+        "nm": {
+          "$param": "s01.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "硅衬底",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "Mandrel",
+        "nm": {
+          "$param": "s02.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "芯轴膜",
+        "on": true,
+        "note": "",
+        "profile": {
+          "transfer": {
+            "$param": "s02.transfer"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "PR",
+        "nm": {
+          "$param": "s03.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "涂胶",
+        "on": true,
+        "note": "",
+        "profile": {
+          "transfer": {
+            "$param": "s03.transfer"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "pattern",
+        "mat": "PR",
+        "nm": {
+          "$param": "s04.bias_nm"
+        },
+        "mask": "CORE",
+        "invert": false,
+        "name": "首层光罩",
+        "on": true,
+        "note": "",
+        "profile": {
+          "mask_radius_nm": {
+            "$param": "s04.mask_radius_nm"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "etch",
+        "mat": "Mandrel",
+        "nm": {
+          "$param": "s05.depth_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "转移到芯轴",
+        "on": true,
+        "note": "",
+        "profile": {
+          "angle": {
+            "$param": "s05.angle"
+          },
+          "top_round_nm": {
+            "$param": "s05.top_round_nm"
+          },
+          "round_nm": {
+            "$param": "s05.round_nm"
+          },
+          "bump_nm": {
+            "$param": "s05.bump_nm"
+          },
+          "span_nm": {
+            "$param": "s05.span_nm"
+          },
+          "loading_nm": {
+            "$param": "s05.loading_nm"
+          },
+          "loading_width_nm": {
+            "$param": "s05.loading_width_nm"
+          },
+          "slices": {
+            "$param": "s05.slices"
+          },
+          "fine_depth_nm": {
+            "$param": "s05.fine_depth_nm"
+          },
+          "fine_angle": {
+            "$param": "s05.fine_angle"
+          },
+          "fine_angle_left": {
+            "$param": "s05.fine_angle_left"
+          },
+          "fine_angle_right": {
+            "$param": "s05.fine_angle_right"
+          },
+          "fine_top_round_nm": {
+            "$param": "s05.fine_top_round_nm"
+          },
+          "fine_depth_b_nm": {
+            "$param": "s05.fine_depth_b_nm"
+          },
+          "fine_angle_b": {
+            "$param": "s05.fine_angle_b"
+          },
+          "fine_angle_b_left": {
+            "$param": "s05.fine_angle_b_left"
+          },
+          "fine_angle_b_right": {
+            "$param": "s05.fine_angle_b_right"
+          },
+          "fine_top_round_b_nm": {
+            "$param": "s05.fine_top_round_b_nm"
+          },
+          "fine_round_nm": {
+            "$param": "s05.fine_round_nm"
+          },
+          "fine_bump_nm": {
+            "$param": "s05.fine_bump_nm"
+          },
+          "fine_span_nm": {
+            "$param": "s05.fine_span_nm"
+          },
+          "fine_loading_nm": {
+            "$param": "s05.fine_loading_nm"
+          },
+          "fine_loading_width_nm": {
+            "$param": "s05.fine_loading_width_nm"
+          },
+          "zone_shift_nm": {
+            "$param": "s05.zone_shift_nm"
+          },
+          "zone_duty": {
+            "$param": "s05.zone_duty"
+          },
+          "shared": {
+            "$param": "s05.shared"
+          },
+          "zone_blend_nm": {
+            "$param": "s05.zone_blend_nm"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "strip",
+        "mat": "PR",
+        "nm": 0.0,
+        "mask": "",
+        "invert": false,
+        "name": "去胶",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "coat",
+        "mat": "SiN",
+        "nm": {
+          "$param": "s07.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "侧墙沉积",
+        "on": true,
+        "note": "",
+        "profile": {
+          "side_nm": {
+            "$param": "s07.side_nm"
+          },
+          "cap_layers": {
+            "$param": "s07.cap_layers"
+          },
+          "arc_segments": {
+            "$param": "s07.arc_segments"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "etch",
+        "mat": "SiN",
+        "nm": {
+          "$param": "s08.depth_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "回刻水平膜",
+        "on": true,
+        "note": "",
+        "profile": {
+          "angle": {
+            "$param": "s08.angle"
+          },
+          "top_round_nm": {
+            "$param": "s08.top_round_nm"
+          },
+          "round_nm": {
+            "$param": "s08.round_nm"
+          },
+          "bump_nm": {
+            "$param": "s08.bump_nm"
+          },
+          "span_nm": {
+            "$param": "s08.span_nm"
+          },
+          "loading_nm": {
+            "$param": "s08.loading_nm"
+          },
+          "loading_width_nm": {
+            "$param": "s08.loading_width_nm"
+          },
+          "slices": {
+            "$param": "s08.slices"
+          },
+          "fine_depth_nm": {
+            "$param": "s08.fine_depth_nm"
+          },
+          "fine_angle": {
+            "$param": "s08.fine_angle"
+          },
+          "fine_angle_left": {
+            "$param": "s08.fine_angle_left"
+          },
+          "fine_angle_right": {
+            "$param": "s08.fine_angle_right"
+          },
+          "fine_top_round_nm": {
+            "$param": "s08.fine_top_round_nm"
+          },
+          "fine_depth_b_nm": {
+            "$param": "s08.fine_depth_b_nm"
+          },
+          "fine_angle_b": {
+            "$param": "s08.fine_angle_b"
+          },
+          "fine_angle_b_left": {
+            "$param": "s08.fine_angle_b_left"
+          },
+          "fine_angle_b_right": {
+            "$param": "s08.fine_angle_b_right"
+          },
+          "fine_top_round_b_nm": {
+            "$param": "s08.fine_top_round_b_nm"
+          },
+          "fine_round_nm": {
+            "$param": "s08.fine_round_nm"
+          },
+          "fine_bump_nm": {
+            "$param": "s08.fine_bump_nm"
+          },
+          "fine_span_nm": {
+            "$param": "s08.fine_span_nm"
+          },
+          "fine_loading_nm": {
+            "$param": "s08.fine_loading_nm"
+          },
+          "fine_loading_width_nm": {
+            "$param": "s08.fine_loading_width_nm"
+          },
+          "zone_shift_nm": {
+            "$param": "s08.zone_shift_nm"
+          },
+          "zone_duty": {
+            "$param": "s08.zone_duty"
+          },
+          "shared": {
+            "$param": "s08.shared"
+          },
+          "zone_blend_nm": {
+            "$param": "s08.zone_blend_nm"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "release",
+        "mat": "Mandrel",
+        "nm": 0.0,
+        "mask": "",
+        "invert": false,
+        "name": "抽芯 · 保留侧墙",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "etch",
+        "mat": "Si",
+        "nm": {
+          "$param": "s10.depth_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "侧墙转移到 Si",
+        "on": true,
+        "note": "",
+        "profile": {
+          "bump_nm": {
+            "$param": "s10.bump_nm"
+          },
+          "angle": {
+            "$param": "s10.angle"
+          },
+          "fine_depth_nm": {
+            "$param": "s10.fine_depth_nm"
+          },
+          "fine_depth_b_nm": {
+            "$param": "s10.fine_depth_b_nm"
+          },
+          "fine_angle": {
+            "$param": "s10.fine_angle"
+          },
+          "fine_angle_b": {
+            "$param": "s10.fine_angle_b"
+          },
+          "round_nm": {
+            "$param": "s10.round_nm"
+          },
+          "top_round_nm": {
+            "$param": "s10.top_round_nm"
+          },
+          "span_nm": {
+            "$param": "s10.span_nm"
+          },
+          "loading_nm": {
+            "$param": "s10.loading_nm"
+          },
+          "loading_width_nm": {
+            "$param": "s10.loading_width_nm"
+          },
+          "slices": {
+            "$param": "s10.slices"
+          },
+          "fine_angle_left": {
+            "$param": "s10.fine_angle_left"
+          },
+          "fine_angle_right": {
+            "$param": "s10.fine_angle_right"
+          },
+          "fine_top_round_nm": {
+            "$param": "s10.fine_top_round_nm"
+          },
+          "fine_angle_b_left": {
+            "$param": "s10.fine_angle_b_left"
+          },
+          "fine_angle_b_right": {
+            "$param": "s10.fine_angle_b_right"
+          },
+          "fine_top_round_b_nm": {
+            "$param": "s10.fine_top_round_b_nm"
+          },
+          "fine_round_nm": {
+            "$param": "s10.fine_round_nm"
+          },
+          "fine_bump_nm": {
+            "$param": "s10.fine_bump_nm"
+          },
+          "fine_span_nm": {
+            "$param": "s10.fine_span_nm"
+          },
+          "fine_loading_nm": {
+            "$param": "s10.fine_loading_nm"
+          },
+          "fine_loading_width_nm": {
+            "$param": "s10.fine_loading_width_nm"
+          },
+          "zone_shift_nm": {
+            "$param": "s10.zone_shift_nm"
+          },
+          "zone_duty": {
+            "$param": "s10.zone_duty"
+          },
+          "shared": {
+            "$param": "s10.shared"
+          },
+          "zone_blend_nm": {
+            "$param": "s10.zone_blend_nm"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "strip",
+        "mat": "SiN",
+        "nm": 0.0,
+        "mask": "",
+        "invert": false,
+        "name": "去除侧墙",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "planar",
+        "mat": "SOD",
+        "nm": {
+          "$param": "s12.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "SOD 平坦填充",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "polish",
+        "mat": "Si",
+        "nm": {
+          "$param": "s13.overpolish_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "Si 停止 · 经验 CMP",
+        "on": true,
+        "note": "",
+        "profile": {
+          "erosion_nm": {
+            "$param": "s13.erosion_nm"
+          },
+          "dish_nm": {
+            "$param": "s13.dish_nm"
+          },
+          "span_nm": {
+            "$param": "s13.span_nm"
+          },
+          "fine_dish_nm": {
+            "$param": "s13.fine_dish_nm"
+          },
+          "fine_span_nm": {
+            "$param": "s13.fine_span_nm"
+          },
+          "wear_nm": {
+            "$param": "s13.wear_nm"
+          },
+          "residual_nm": {
+            "$param": "s13.residual_nm"
+          },
+          "dense_width_nm": {
+            "$param": "s13.dense_width_nm"
+          },
+          "erosion_span_nm": {
+            "$param": "s13.erosion_span_nm"
+          },
+          "slices": {
+            "$param": "s13.slices"
+          },
+          "zone_shift_nm": {
+            "$param": "s13.zone_shift_nm"
+          },
+          "zone_duty": {
+            "$param": "s13.zone_duty"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "SiO2",
+        "nm": {
+          "$param": "s14.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {
+          "transfer": {
+            "$param": "s14.transfer"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "SiN",
+        "nm": {
+          "$param": "s15.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {
+          "transfer": {
+            "$param": "s15.transfer"
+          }
+        },
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "PR",
+        "nm": {
+          "$param": "s16.thickness_nm"
+        },
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {
+          "transfer": {
+            "$param": "s16.transfer"
+          }
+        },
+        "group": ""
+      }
+    ],
+    "notes": []
+  },
+  "optics": {
+    "last": 850,
+    "materials": {
+      "Si": {
+        "record": {
+          "name": "Si",
+          "version": "AWO",
+          "source": "项目 AWO 0.2 的常数表",
+          "rows": [
+            [
+              532.0,
+              4.1432,
+              0.0329452
+            ],
+            [
+              635.0,
+              3.87,
+              0.015938
+            ],
+            [
+              780.0,
+              3.691,
+              0.0063933
+            ],
+            [
+              840.0,
+              3.647,
+              0.0039439
+            ],
+            [
+              850.0,
+              3.641,
+              0.003612
+            ]
+          ],
+          "kind": "项目示例",
+          "note": "单晶 Si，保留旧项目的数值精度",
+          "dn": 0.0,
+          "dk": 0.0
+        },
+        "delta_n": 0.0,
+        "delta_k": 0.0
+      },
+      "PR": {
+        "record": {
+          "name": "PR",
+          "version": "AWO",
+          "source": "项目提供的四通道 PR 表",
+          "rows": [
+            [
+              532.0,
+              1.53,
+              0.0084
+            ],
+            [
+              635.0,
+              1.52,
+              0.0094
+            ],
+            [
+              780.0,
+              1.514,
+              0.0093
+            ],
+            [
+              840.0,
+              1.51314285714,
+              0.00921428571
+            ],
+            [
+              850.0,
+              1.513,
+              0.0092
+            ]
+          ],
+          "kind": "项目示例",
+          "note": "840 nm 由 780 和 850 线性插值",
+          "dn": 0.0,
+          "dk": 0.0
+        },
+        "delta_n": 0.0,
+        "delta_k": 0.0
+      },
+      "SiN": {
+        "record": {
+          "name": "SiN",
+          "version": "Philipp",
+          "source": "https://refractiveindex.info/?shelf=main&book=Si3N4&page=Philipp",
+          "rows": [
+            [
+              532.0,
+              2.0268524862114847,
+              0.0
+            ],
+            [
+              635.0,
+              2.010229407229291,
+              0.0
+            ],
+            [
+              780.0,
+              1.9974392707483264,
+              0.0
+            ],
+            [
+              840.0,
+              1.9940367238457952,
+              0.0
+            ],
+            [
+              850.0,
+              1.9935406637830737,
+              0.0
+            ]
+          ],
+          "kind": "参考公式",
+          "note": "Si₃N₄ 色散，k=0",
+          "dn": 0.0,
+          "dk": 0.0
+        },
+        "delta_n": 0.0,
+        "delta_k": 0.0
+      },
+      "SOD": {
+        "record": {
+          "name": "SOD",
+          "version": "AWO",
+          "source": "项目 AWO 的 Cauchy 假设",
+          "rows": [
+            [
+              532.0,
+              1.4666136482075114,
+              0.0
+            ],
+            [
+              635.0,
+              1.462927223145702,
+              0.0
+            ],
+            [
+              780.0,
+              1.46,
+              0.0
+            ],
+            [
+              840.0,
+              1.4592075232459847,
+              0.0
+            ],
+            [
+              850.0,
+              1.4590914964431068,
+              0.0
+            ]
+          ],
+          "kind": "项目示例",
+          "note": "780 nm 的 n=1.46，待实测",
+          "dn": 0.0,
+          "dk": 0.0
+        },
+        "delta_n": 0.0,
+        "delta_k": 0.0
+      },
+      "SiO2": {
+        "record": {
+          "name": "SiO2",
+          "version": "Malitson",
+          "source": "https://refractiveindex.info/?shelf=main&book=SiO2&page=Malitson",
+          "rows": [
+            [
+              532.0,
+              1.4607063448921331,
+              0.0
+            ],
+            [
+              635.0,
+              1.456954328108309,
+              0.0
+            ],
+            [
+              780.0,
+              1.453671248235113,
+              0.0
+            ],
+            [
+              840.0,
+              1.4526553936728077,
+              0.0
+            ],
+            [
+              850.0,
+              1.4524982860552091,
+              0.0
+            ]
+          ],
+          "kind": "参考公式",
+          "note": "熔融石英色散近似薄膜，k=0",
+          "dn": 0.0,
+          "dk": 0.0
+        },
+        "delta_n": 0.0,
+        "delta_k": 0.0
+      }
+    }
+  }
+}

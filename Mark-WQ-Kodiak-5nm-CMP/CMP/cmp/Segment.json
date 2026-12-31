@@ -1,0 +1,251 @@
+{
+  "format": "mark-job/1",
+  "application": "Meridian",
+  "target": {
+    "kind": "Segment",
+    "pitch": 3200,
+    "fine": 200,
+    "duty": 0.5,
+    "fill": 0.115,
+    "line": "X",
+    "mode": "auto",
+    "axis": "auto",
+    "gds": "",
+    "cell": "",
+    "mapping": {
+      "CORE": "1/0"
+    },
+    "center": null,
+    "clipped": false,
+    "length_nm": 256000.0,
+    "width_nm": 48000.0,
+    "gap_nm": 0.0,
+    "adjustments": {},
+    "polar_axis": "X",
+    "polar_bump": "XY",
+    "coarse_axis": "X",
+    "segment_angle": 0.0,
+    "polar_zones": "XY",
+    "polar_depth": "FOLLOW",
+    "profile_revision": 1
+  },
+  "recipe": {
+    "format": "mark-flow/1",
+    "regional_profiles": true,
+    "name": "Segment · CMP 凹陷与侵蚀",
+    "steps": [
+      {
+        "op": "wafer",
+        "mat": "Si",
+        "nm": 650,
+        "mask": "",
+        "invert": false,
+        "name": "硅衬底",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "Mandrel",
+        "nm": 120,
+        "mask": "",
+        "invert": false,
+        "name": "芯轴膜",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "PR",
+        "nm": 80,
+        "mask": "",
+        "invert": false,
+        "name": "涂胶",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "pattern",
+        "mat": "PR",
+        "nm": 0,
+        "mask": "CORE",
+        "invert": false,
+        "name": "首层光罩",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "etch",
+        "mat": "Mandrel",
+        "nm": 120,
+        "mask": "",
+        "invert": false,
+        "name": "转移到芯轴",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "strip",
+        "mat": "PR",
+        "nm": 0.0,
+        "mask": "",
+        "invert": false,
+        "name": "去胶",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "coat",
+        "mat": "SiN",
+        "nm": 70,
+        "mask": "",
+        "invert": false,
+        "name": "侧墙沉积",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "etch",
+        "mat": "SiN",
+        "nm": 70,
+        "mask": "",
+        "invert": false,
+        "name": "回刻水平膜",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "release",
+        "mat": "Mandrel",
+        "nm": 0.0,
+        "mask": "",
+        "invert": false,
+        "name": "抽芯 · 保留侧墙",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "etch",
+        "mat": "Si",
+        "nm": 280,
+        "mask": "",
+        "invert": false,
+        "name": "侧墙转移到 Si",
+        "on": true,
+        "note": "",
+        "profile": {
+          "bump_nm": 50,
+          "angle": 87,
+          "fine_depth_nm": 250,
+          "fine_depth_b_nm": 235,
+          "fine_angle": 89,
+          "fine_angle_b": 88.5,
+          "round_nm": 6,
+          "top_round_nm": 3
+        },
+        "group": ""
+      },
+      {
+        "op": "strip",
+        "mat": "SiN",
+        "nm": 0.0,
+        "mask": "",
+        "invert": false,
+        "name": "去除侧墙",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "planar",
+        "mat": "SOD",
+        "nm": 50,
+        "mask": "",
+        "invert": false,
+        "name": "SOD 平坦填充",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "polish",
+        "mat": "Si",
+        "nm": 2,
+        "mask": "",
+        "invert": false,
+        "name": "Si 停止 · 经验 CMP",
+        "on": true,
+        "note": "",
+        "profile": {
+          "erosion_nm": 4,
+          "dish_nm": 18,
+          "span_nm": 300,
+          "fine_dish_nm": 4,
+          "fine_span_nm": 8,
+          "wear_nm": 2
+        },
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "SiO2",
+        "nm": 5.1,
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "SiN",
+        "nm": 15.8,
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "PR",
+        "nm": 170,
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      }
+    ],
+    "notes": []
+  },
+  "optics": {
+    "last": 850
+  }
+}

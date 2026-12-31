@@ -26,3 +26,7 @@
 ## 矩形 Mark 的 RCWA 截断与边界采样
 
 - [2026-11-20 · 50% 占空比矩形 Mark 的完整讨论和图表](AH53/2026-11-20_50percent矩形Mark_RCWA截断与边界采样/README.md)
+
+## CMP 与 Kodiak 界面起伏
+
+- [CMP 非理想形貌和 Kodiak 5 nm 起伏如何影响四色 WQ](Mark-WQ-Kodiak-5nm-CMP/README.md) · [完整对话](Mark-WQ-Kodiak-5nm-CMP/阅读版.md) · [45 个工程与 316 条 WQ 数据](Mark-WQ-Kodiak-5nm-CMP/Kodiak-height-5nm/README.md) · [原始计算包](https://github.com/ychen1213/ChatGPT-Discussions/releases/download/cmp-kodiak-5nm-20261231/Kodiak-5nm-full.zip)

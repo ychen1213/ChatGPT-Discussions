@@ -1,0 +1,169 @@
+{
+  "format": "mark-job/1",
+  "application": "Meridian",
+  "target": {
+    "kind": "BF",
+    "pitch": 3200,
+    "fine": 300,
+    "duty": 0.5,
+    "fill": 0.5,
+    "line": "X",
+    "mode": "auto",
+    "axis": "auto",
+    "gds": "",
+    "cell": "",
+    "mapping": {
+      "CORE": "1/0"
+    },
+    "center": null,
+    "clipped": false,
+    "length_nm": 256000.0,
+    "width_nm": 48000.0,
+    "gap_nm": 0.0,
+    "adjustments": {},
+    "polar_axis": "X",
+    "polar_bump": "XY",
+    "coarse_axis": "X",
+    "segment_angle": 0.0,
+    "polar_zones": "XY",
+    "polar_depth": "FOLLOW",
+    "profile_revision": 1
+  },
+  "recipe": {
+    "format": "mark-flow/1",
+    "regional_profiles": true,
+    "name": "BF · CMP 凹陷与侵蚀",
+    "steps": [
+      {
+        "op": "wafer",
+        "mat": "Si",
+        "nm": 650,
+        "mask": "",
+        "invert": false,
+        "name": "硅衬底",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "PR",
+        "nm": 100,
+        "mask": "",
+        "invert": false,
+        "name": "涂胶",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "pattern",
+        "mat": "PR",
+        "nm": 0,
+        "mask": "CORE",
+        "invert": false,
+        "name": "显影保留图内",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "etch",
+        "mat": "Si",
+        "nm": 280,
+        "mask": "",
+        "invert": false,
+        "name": "转移到 Si",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "strip",
+        "mat": "PR",
+        "nm": 0.0,
+        "mask": "",
+        "invert": false,
+        "name": "去胶",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "planar",
+        "mat": "SOD",
+        "nm": 50,
+        "mask": "",
+        "invert": false,
+        "name": "SOD 平坦填充",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "cmp",
+        "mat": "",
+        "nm": 0,
+        "mask": "",
+        "invert": false,
+        "name": "指定高度 · 经验 CMP",
+        "on": true,
+        "note": "",
+        "profile": {
+          "overpolish_nm": 2,
+          "wear_nm": 2,
+          "erosion_nm": 4,
+          "dish_nm": 18,
+          "span_nm": 300
+        },
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "SiO2",
+        "nm": 5.1,
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "SiN",
+        "nm": 15.8,
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      },
+      {
+        "op": "film",
+        "mat": "PR",
+        "nm": 170,
+        "mask": "",
+        "invert": false,
+        "name": "",
+        "on": true,
+        "note": "",
+        "profile": {},
+        "group": ""
+      }
+    ],
+    "notes": []
+  },
+  "optics": {
+    "last": 850
+  }
+}
