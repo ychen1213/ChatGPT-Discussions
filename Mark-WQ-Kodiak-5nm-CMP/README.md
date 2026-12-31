@@ -2,6 +2,8 @@
 
 [**在线阅读完整对话**](阅读版.md) · [保留原始路径的原文](原文.md) · [下载对话、图表与工程](https://github.com/ychen1213/ChatGPT-Discussions/releases/download/cmp-kodiak-5nm-20261231/Mark-WQ-Kodiak-5nm-CMP.zip) · [下载完整 RCWA 数据](https://github.com/ychen1213/ChatGPT-Discussions/releases/download/cmp-kodiak-5nm-20261231/Kodiak-5nm-full.zip)
 
+**按软件版本选工程**　Meridian 0.3.3 可直接打开[原始工程包](Kodiak-height-5nm/Kodiak-5nm-jobs.zip)。MPS 0.26.3 请使用[兼容工程包](MPS-0.26.3/Kodiak-5nm-MPS-0.26.3.zip)。已逐个复算 45 个工程，详见[跨版本检查](MPS-0.26.3/README.md)和[180 个 WQ 对照](MPS-0.26.3/cross-rcwa.csv)。
+
 这次讨论从一个工艺问题开始。填充层抛光后，长沟与细沟的凹陷、密集区侵蚀和台面磨损如何一起建模？随后用三个 Mark 比较了同样的 5 nm 高差出现在不同界面时，四色 WQ 各会怎样变化。
 
 ## 先看哪两张图

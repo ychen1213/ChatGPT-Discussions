@@ -1,6 +1,6 @@
 # Kodiak 顶面 5 nm 起伏会改变多少 WQ
 
-先打开 [交互对照表](index.html)。选择 Mark、界面形貌和截断阶数，即可查看每个波长的绝对 WQ、增量、倍率以及第 12 至 15 步的输入。复算推荐先用 [BF Segment 双界面继承](jobs/S/both5_PR0.json)、[BF Polar 双界面继承](jobs/P/both5_PR0.json) 和 [BF Segment 缓变 CMP](jobs/S/CMP_dual.json)。在 Meridian 0.3.3 或 MPS 0.26.3 中打开 JSON。
+先打开 [交互对照表](index.html)。选择 Mark、界面形貌和截断阶数，即可查看每个波长的绝对 WQ、增量、倍率以及第 12 至 15 步的输入。复算推荐先用 [BF Segment 双界面继承](jobs/S/both5_PR0.json)、[BF Polar 双界面继承](jobs/P/both5_PR0.json) 和 [BF Segment 缓变 CMP](jobs/S/CMP_dual.json)。此处的 JSON 供 Meridian 0.3.3 使用。MPS 0.26.3 请下载[兼容工程包](../MPS-0.26.3/Kodiak-5nm-MPS-0.26.3.zip)，打开其中的同名工程。参见[兼容性说明与复算结果](../MPS-0.26.3/README.md)。
 
 ## 结果的适用范围
 
